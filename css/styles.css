@@ -385,3 +385,21 @@ body.filtro-ativo .filtros-topo .btn-limpar { box-shadow: 0 0 0 3px #bfdbfe; }
 .sw-lg.com { border: 1.8px solid #0b1f3a; box-shadow: none; }
 .sw-lg.med { border: 1.8px solid #5c1d06; box-shadow: none; }
 .sw-ring { border: 2.6px solid #0b1f3a; box-shadow: none; }
+
+/* Cartões com três grupos e coluna Total no comparativo */
+.k-par b { font-size: 13.5px; }
+.kpis-leg { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11px; color: var(--mut); margin-top: -2px; }
+.kpis-leg .dot { margin-left: 6px; }
+.cmp3 .th-tot { color: var(--txt); }
+.cmp3 td.tot { font-weight: 700; background: #f8fafc; }
+.cmp3 td, .cmp3 th { padding-left: 3px; padding-right: 3px; }
+.cmp3 { font-size: 11px; }
+
+/* Ajustes 2.0.8: tabela com coluna Total e títulos dos cartões */
+.linha-mapa { grid-template-columns: minmax(0, 1fr) 450px; }
+.cmp3 { font-size: 10.8px; }
+.cmp3 td.num { padding-left: 7px; }
+.cmp3 tbody tr td:first-child { padding-right: 4px; }
+.k-tit { white-space: normal; line-height: 1.25; align-items: flex-start; }
+.k-tit .dot { margin-top: 3px; flex-shrink: 0; }
+@media (max-width: 1250px) { .linha-mapa { grid-template-columns: 1fr; } }

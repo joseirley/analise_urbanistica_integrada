@@ -240,8 +240,8 @@
   };
   const TITULO_GRAFICO = {
     grupo: 'Comparação entre grupos', regional: 'Registros por regional', bairro: 'Bairros com maior concentração (top 15)',
-    uso: 'Distribuição por uso', enq: 'Enquadramento dos empreendimentos de impacto', faixa_und: 'Unidades residenciais por faixa',
-    faixa_vagas: 'Vagas por faixa', faixa_area: 'Área construída (m²) por faixa', faixa_pop: 'População estimada por faixa'
+    uso: 'Distribuição por uso', enq: 'Enquadramento dos empreendimentos de impacto', faixa_und: 'Quantidade de unidades residenciais por faixa',
+    faixa_vagas: 'Quantidade de vagas por faixa', faixa_area: 'Total de área construída (m²) por faixa', faixa_pop: 'Quantidade de população estimada por faixa'
   };
 
   // ---------------- Geração ----------------
@@ -292,13 +292,16 @@
 
     // ---- 2. Indicadores ----
     D.titulo('2. Indicadores do universo filtrado');
-    const c3 = [null, COR.com, COR.med, COR.imp];
-    const linhaTot = (rot, v, casas = 0) => [rot, Util.fmt(tc[v], casas), Util.fmt(tm[v], casas), Util.fmt(ti[v], casas)];
-    D.tabela(['Indicador', 'Edificações comuns (todas)', 'das quais médias', 'Empreend. de impacto'],
-      [['Quantidade de registros', Util.fmt(tc.n), Util.fmt(tm.n), Util.fmt(ti.n)],
+    // Mesmos grupos exclusivos dos cartões da tela: comuns (exceto médias) | médias | impacto | total
+    const c3 = [null, COR.com, COR.med, COR.imp, COR.txt];
+    const tt = FE.totais(f.comuns.concat(f.impacto));
+    const G4 = [td, tm, ti, tt];
+    const linhaTot = (rot, v, casas = 0) => [rot, ...G4.map(t => Util.fmt(t[v], casas))];
+    D.tabela(['Indicador', 'Comuns (exc. médias)', 'Médias', 'Impacto', 'Total'],
+      [['Quantidade de registros', ...G4.map(t => Util.fmt(t.n))],
         linhaTot('Unidades residenciais', 'und'), linhaTot('Vagas', 'vagas'),
         linhaTot('Área construída (m²)', 'area', 2), linhaTot('População estimada', 'pop')],
-      [0.34, 0.24, 0.18, 0.24], { coresCol: c3 });
+      [0.28, 0.2, 0.14, 0.17, 0.21], { coresCol: c3 });
     const semInf = FE.VARS.filter(v => ti.n - ti[v + '_inf'] > 0).map(v => `${V[v].rotulo.toLowerCase()}: ${ti.n - ti[v + '_inf']}`);
     if (semInf.length) D.texto(`Empreendimentos de impacto sem valor informado (somados como zero) — ${semInf.join('; ')}.`, { tam: 8, cor: COR.mut });
 
@@ -329,15 +332,15 @@
     const part = (v, t) => { const T = totG(v); return T ? Util.fmtPct((v === 'n' ? t.n : t[v]) / T * 100) : '—'; };
     const linhas = [
       { secao: 'TOTAIS' },
-      ['Registros', Util.fmt(tc.n), Util.fmt(tm.n), Util.fmt(ti.n)],
-      ...FE.VARS.map(v => [V[v].rotulo + (v === 'area' ? ' (m²)' : ''), Util.fmt(tc[v], v === 'area' ? 2 : 0), Util.fmt(tm[v], v === 'area' ? 2 : 0), Util.fmt(ti[v], v === 'area' ? 2 : 0)]),
+      ['Registros', ...G4.map(t => Util.fmt(t.n))],
+      ...FE.VARS.map(v => [V[v].rotulo + (v === 'area' ? ' (m²)' : ''), ...G4.map(t => Util.fmt(t[v], v === 'area' ? 2 : 0))]),
       { secao: 'MÉDIA POR REGISTRO (registros com valor informado)' },
-      ...FE.VARS.map(v => [V[v].rotulo, Util.fmt(mediaReg(tc, v), 1), tm.n ? Util.fmt(mediaReg(tm, v), 1) : '—', ti.n ? Util.fmt(mediaReg(ti, v), 1) : '—']),
+      ...FE.VARS.map(v => [V[v].rotulo, ...G4.map(t => t.n ? Util.fmt(mediaReg(t, v), 1) : '—')]),
       { secao: 'PARTICIPAÇÃO NO TOTAL (comuns exceto médias + médias + impacto = 100%)' },
-      ['Registros', part('n', td) + ' (exc. médias)', part('n', tm), part('n', ti)],
-      ...FE.VARS.map(v => [V[v].rotulo, part(v, td) + ' (exc. médias)', part(v, tm), part(v, ti)])
+      ['Registros', part('n', td), part('n', tm), part('n', ti), totG('n') ? '100%' : '—'],
+      ...FE.VARS.map(v => [V[v].rotulo, part(v, td), part(v, tm), part(v, ti), totG(v) ? '100%' : '—'])
     ];
-    D.tabela(['Indicador', 'Comuns (todas)', 'das quais médias', 'Impacto'], linhas, [0.34, 0.24, 0.18, 0.24], { coresCol: c3 });
+    D.tabela(['Indicador', 'Comuns (exc. médias)', 'Médias', 'Impacto', 'Total'], linhas, [0.28, 0.2, 0.14, 0.17, 0.21], { coresCol: c3 });
     const T = v => totG(v);
     let txtCmp = tc.n + ti.n === 0 ? 'Não há registros no universo filtrado.' :
       (ti.n === 0 ? 'No universo filtrado não há empreendimentos de impacto. ' :

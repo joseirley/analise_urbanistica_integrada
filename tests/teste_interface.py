@@ -53,7 +53,7 @@ with sync_playwright() as p:
         return pg.evaluate('''() => { const P = window.painel, d = P.dados, s = P.state.get();
             const f = P.FE.filtrar(d, s);
             return { comuns: f.comuns.length, impacto: f.impacto.length, val: P.ultimaValidacao.falhas, nval: P.ultimaValidacao.total,
-                     kc: document.getElementById('kN_comuns').textContent, ki: document.getElementById('kN_impacto').textContent,
+                     kc: document.getElementById('kN_comuns').textContent, km: document.getElementById('kN_medias').textContent, ki: document.getElementById('kN_impacto').textContent,
                      mapa: P.mapa.contagem, fundo: P.mapa.fundoAtual, zoom: P.mapa.map.getZoom(), centro: P.mapa.map.getCenter(),
                      chips: document.getElementById('chips').innerText } }''')
 
@@ -62,7 +62,7 @@ with sync_playwright() as p:
         if cen:
             exp = REF[cen]['esperado']
             n = (exp['comum']['n'], exp['impacto']['n'])
-        kc = int(e['kc'].replace('.', ''))
+        kc = int(e['kc'].replace('.', '')) + int(e['km'].replace('.', ''))   # cartões: comuns (exc. médias) + médias
         ki = int(e['ki'].replace('.', ''))
         ok = (kc, ki) == tuple(n) and (e['comuns'], e['impacto']) == tuple(n) and e['val'] == 0 \
             and e['mapa']['comuns'] == n[0] and e['mapa']['impacto'] == n[1]
@@ -271,7 +271,7 @@ with sync_playwright() as p:
     pg.evaluate('''() => { const s = document.getElementById('opRegional'); s.value = 0.2; s.dispatchEvent(new Event('input')); }''')
     pg.wait_for_timeout(200)
     e = estado()
-    reg(not vis and e['kc'] == '3.345' and e['val'] == 0, '31 Desligar camada e ajustar opacidades não alteram indicadores')
+    reg(not vis and int(e['kc'].replace('.', '')) + int(e['km'].replace('.', '')) == 3345 and e['val'] == 0, '31 Desligar camada e ajustar opacidades não alteram indicadores')
     pg.click('#chkComuns')
     pg.click('#chkRegional'); pg.click('#chkRegional')
     pg.wait_for_timeout(200)
@@ -302,7 +302,10 @@ with sync_playwright() as p:
             const pt = m.latLngToContainerPoint([lat, lng]);
             if (pt.x < 60 || pt.y < 60 || pt.x > sz.x - 60 || pt.y > sz.y - 60) continue;
             if (pts.some(q => q.distanceTo(pt) < 15)) continue;
-            const b = m.getContainer().getBoundingClientRect(); return {x: b.left + pt.x, y: b.top + pt.y};
+            const b = m.getContainer().getBoundingClientRect();
+            const alvo = document.elementFromPoint(b.left + pt.x, b.top + pt.y);   // livre de legenda e controles
+            if (!alvo || !alvo.closest('.leaflet-overlay-pane')) continue;
+            return {x: b.left + pt.x, y: b.top + pt.y};
         } return null; }''')
     pg.wait_for_timeout(500)
     pg.mouse.click(pos['x'], pos['y'])
@@ -320,16 +323,25 @@ with sync_playwright() as p:
     num = lambda t: float(t.replace('.', '').replace(',', '.')) if t not in ('—', '') else None
     linha = {r[0]: r[1:] for r in vals}
     ok = ('Não há edificações médias' in txt and num(linha['Registros'][0]) == exp['comum']['n'] and num(linha['Registros'][1]) == 0
-          and num(linha['Registros'][2]) == 1 and abs(num(linha['Unidades residenciais'][0]) - exp['comum']['und']) < 0.6
+          and num(linha['Registros'][2]) == 1 and num(linha['Registros'][3]) == exp['comum']['n'] + 1
+          and abs(num(linha['Unidades residenciais'][0]) - exp['comum']['und']) < 0.6
           and abs(num(linha['Unidades residenciais'][2]) - exp['impacto']['und']) < 0.6
+          and abs(num(linha['Unidades residenciais'][3]) - exp['comum']['und'] - exp['impacto']['und']) < 0.6
           and abs(num(linha['Área construída (m²)'][0]) - exp['comum']['area']) < 0.6)
-    reg(ok, f"33c Comparativo usa todas as comuns do bairro ({linha['Registros'][0]} comuns, {linha['Registros'][1]} médias) × impacto, valores = referência")
+    reg(ok, f"33c Comparativo do bairro sem médias, com Total ({linha['Registros']}) = referência")
     limpar()
     vals = pg.evaluate('''() => [...document.querySelectorAll('#comCorpo table tbody:first-of-type tr')].map(tr => [...tr.cells].map(c => c.textContent))''')
     linha = {r[0]: r[1:] for r in vals}
     e1 = REF['S01_sem_filtro']['esperado']
-    reg(num(linha['Registros'][0]) == e1['comum']['n'] and num(linha['Registros'][1]) == e1['medias'] and num(linha['Vagas'][2]) == e1['impacto']['vagas'],
-        f"33d Comparativo sem filtro: {linha['Registros']} registros (comuns, médias, impacto)")
+    reg(num(linha['Registros'][0]) + num(linha['Registros'][1]) == e1['comum']['n'] and num(linha['Registros'][1]) == e1['medias']
+        and num(linha['Vagas'][2]) == e1['impacto']['vagas'] and num(linha['Registros'][3]) == e1['comum']['n'] + e1['impacto']['n']
+        and abs(num(linha['Vagas'][3]) - e1['comum']['vagas'] - e1['impacto']['vagas']) < 0.6,
+        f"33d Comparativo sem filtro: {linha['Registros']} registros (comuns exc. médias, médias, impacto, total)")
+
+    # 33e. Cartões: três grupos separados, conferidos com a referência (sem filtro)
+    kc3 = pg.evaluate('''() => Object.fromEntries(['und','vagas','area','pop'].map(v => [v, ['c','m','i'].map(g => Number(document.getElementById(`k_${v}_${g}`).textContent.replace(/\\./g,'').replace(',','.')))]))''')
+    ok = all(abs(kc3[v][0] + kc3[v][1] - e1['comum'][v]) < 1 and abs(kc3[v][2] - e1['impacto'][v]) < 1 for v in kc3)
+    reg(ok and int(pg.inner_text('#kN_medias').replace('.', '')) == e1['medias'], f"33e Cartões com comuns, médias e impacto separados = referência {kc3['und']}")
 
     # 34. Distribuições: soma do próprio dado, 3 séries, conferida com a referência Python (sem filtro)
     exp = REF['S01_sem_filtro']['esperado']

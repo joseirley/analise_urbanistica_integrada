@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Painel v2 – Edificações Comuns × Empreendimentos de Impacto | DALU / Suplan PBH</title>
-  <link rel="stylesheet" href="lib/leaflet.css?v=2.0.7">
-  <link rel="stylesheet" href="css/styles.css?v=2.0.7">
-  <script src="lib/leaflet.js?v=2.0.7"></script>
-  <script src="lib/chart.min.js?v=2.0.7"></script>
-  <script src="lib/proj4.js?v=2.0.7"></script>
-  <script src="lib/pdf-lib.min.js?v=2.0.7"></script>
+  <link rel="stylesheet" href="lib/leaflet.css?v=2.0.8">
+  <link rel="stylesheet" href="css/styles.css?v=2.0.8">
+  <script src="lib/leaflet.js?v=2.0.8"></script>
+  <script src="lib/chart.min.js?v=2.0.8"></script>
+  <script src="lib/proj4.js?v=2.0.8"></script>
+  <script src="lib/pdf-lib.min.js?v=2.0.8"></script>
 </head>
 <body>
   <!-- ================= INTRODUÇÃO (página de entrada) ================= -->
@@ -135,7 +135,7 @@
         <h2><span>6</span>Como ler o relatório</h2>
         <div class="intro-passos">
           <div><span>A</span><h4>Barra lateral</h4><p>Camadas do mapa, filtro especial de edificações médias, filtros e botão <b>Limpar filtros</b>. As etiquetas acima dos indicadores mostram tudo o que está filtrado.</p></div>
-          <div><span>B</span><h4>Indicadores</h4><p>Quantidades e totais de unidades, vagas, área e população, sempre separados entre edificações comuns (azul) e empreendimentos de impacto (vermelho).</p></div>
+          <div><span>B</span><h4>Indicadores</h4><p>Quantidades e totais de unidades, vagas, área e população, sempre separados entre edificações comuns (azul), edificações médias (laranja) e empreendimentos de impacto (vermelho).</p></div>
           <div><span>C</span><h4>Mapa</h4><p>Pontos vermelhos (impacto), azuis (comuns) e laranja (médias), sobre as regionais. A <b>densidade kernel</b> mostra a concentração das edificações comuns, com raio ajustável em metros. Clique num ponto para ver seus dados.</p></div>
           <div><span>D</span><h4>Comparativos</h4><p>À direita do mapa: o empreendimento selecionado × as edificações do seu bairro, e o quadro <b>comuns × médias × impacto</b>, com totais, médias por registro e participação de cada grupo.</p></div>
           <div><span>E</span><h4>Gráficos</h4><p>Registros por regional e bairro, uso, enquadramento e distribuições por faixa, que mostram a soma do próprio dado para cada grupo, no mesmo eixo. Todo gráfico filtra o painel ao clique.</p></div>
@@ -299,17 +299,18 @@
 
       <!-- KPIs -->
       <section class="kpis">
-        <div class="kpi"><div class="k-tit"><span class="dot com"></span>Edificações comuns</div><div class="k-val" id="kN_comuns">0</div><div class="k-sub">registros filtrados</div></div>
+        <div class="kpi"><div class="k-tit"><span class="dot com"></span>Edificações comuns</div><div class="k-val" id="kN_comuns">0</div><div class="k-sub">exceto as médias</div></div>
         <div class="kpi"><div class="k-tit"><span class="dot med"></span>Edificações médias</div><div class="k-val" id="kN_medias">0</div><div class="k-sub" id="kN_medias_pct"></div></div>
         <div class="kpi"><div class="k-tit"><span class="dot imp"></span>Empreendimentos de impacto</div><div class="k-val" id="kN_impacto">0</div><div class="k-sub">registros filtrados</div></div>
         <div class="kpi duplo"><div class="k-tit">🏠 Unidades residenciais</div>
-          <div class="k-par"><span class="dot com"></span><b id="k_und_c">0</b><span class="dot imp"></span><b id="k_und_i">0</b></div><div class="k-sub" id="k_und_nota"></div></div>
+          <div class="k-par"><span class="dot com" title="Edificações comuns (exceto médias)"></span><b id="k_und_c">0</b><span class="dot med" title="Edificações médias"></span><b id="k_und_m">0</b><span class="dot imp" title="Empreendimentos de impacto"></span><b id="k_und_i">0</b></div><div class="k-sub" id="k_und_nota"></div></div>
         <div class="kpi duplo"><div class="k-tit">🚗 Vagas</div>
-          <div class="k-par"><span class="dot com"></span><b id="k_vagas_c">0</b><span class="dot imp"></span><b id="k_vagas_i">0</b></div><div class="k-sub" id="k_vagas_nota"></div></div>
+          <div class="k-par"><span class="dot com" title="Edificações comuns (exceto médias)"></span><b id="k_vagas_c">0</b><span class="dot med" title="Edificações médias"></span><b id="k_vagas_m">0</b><span class="dot imp" title="Empreendimentos de impacto"></span><b id="k_vagas_i">0</b></div><div class="k-sub" id="k_vagas_nota"></div></div>
         <div class="kpi duplo"><div class="k-tit">📐 Área construída (m²)</div>
-          <div class="k-par"><span class="dot com"></span><b id="k_area_c">0</b><span class="dot imp"></span><b id="k_area_i">0</b></div><div class="k-sub" id="k_area_nota"></div></div>
+          <div class="k-par"><span class="dot com" title="Edificações comuns (exceto médias)"></span><b id="k_area_c">0</b><span class="dot med" title="Edificações médias"></span><b id="k_area_m">0</b><span class="dot imp" title="Empreendimentos de impacto"></span><b id="k_area_i">0</b></div><div class="k-sub" id="k_area_nota"></div></div>
         <div class="kpi duplo"><div class="k-tit">👥 População estimada</div>
-          <div class="k-par"><span class="dot com"></span><b id="k_pop_c">0</b><span class="dot imp"></span><b id="k_pop_i">0</b></div><div class="k-sub" id="k_pop_nota"></div></div>
+          <div class="k-par"><span class="dot com" title="Edificações comuns (exceto médias)"></span><b id="k_pop_c">0</b><span class="dot med" title="Edificações médias"></span><b id="k_pop_m">0</b><span class="dot imp" title="Empreendimentos de impacto"></span><b id="k_pop_i">0</b></div><div class="k-sub" id="k_pop_nota"></div></div>
+        <div class="kpis-leg"><span class="dot com"></span>Edificações comuns (exceto médias) <span class="dot med"></span>Edificações médias <span class="dot imp"></span>Empreendimentos de impacto</div>
       </section>
 
       <!-- Mapa + análises -->
@@ -376,19 +377,19 @@
           <p class="ch-nota">Um empreendimento pode ter mais de um enquadramento: a soma das barras pode superar o total de empreendimentos.</p>
         </div>
         <div class="ch-card" data-chart="faixa_und">
-          <div class="ch-h"><span>Unidades residenciais por faixa <small class="muted">(soma do próprio dado)</small></span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_und">limpar</button></div>
+          <div class="ch-h"><span>Quantidade de unidades residenciais por faixa</span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_und">limpar</button></div>
           <div class="ch-box"><canvas id="chFaixa_und"></canvas></div>
         </div>
         <div class="ch-card" data-chart="faixa_vagas">
-          <div class="ch-h"><span>Vagas por faixa <small class="muted">(soma do próprio dado)</small></span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_vagas">limpar</button></div>
+          <div class="ch-h"><span>Quantidade de vagas por faixa</span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_vagas">limpar</button></div>
           <div class="ch-box"><canvas id="chFaixa_vagas"></canvas></div>
         </div>
         <div class="ch-card" data-chart="faixa_area">
-          <div class="ch-h"><span>Área construída (m²) por faixa <small class="muted">(soma do próprio dado)</small></span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_area">limpar</button></div>
+          <div class="ch-h"><span>Total de área construída (m²) por faixa</span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_area">limpar</button></div>
           <div class="ch-box"><canvas id="chFaixa_area"></canvas></div>
         </div>
         <div class="ch-card" data-chart="faixa_pop">
-          <div class="ch-h"><span>População estimada por faixa <small class="muted">(soma do próprio dado)</small></span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_pop">limpar</button></div>
+          <div class="ch-h"><span>Quantidade de população estimada por faixa</span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_pop">limpar</button></div>
           <div class="ch-box"><canvas id="chFaixa_pop"></canvas></div>
         </div>
       </section>
@@ -401,20 +402,20 @@
     </main>
   </div>
 
-  <script src="js/config.js?v=2.0.7"></script>
-  <script src="js/normalize.js?v=2.0.7"></script>
-  <script src="js/util.js?v=2.0.7"></script>
-  <script src="js/data-loader.js?v=2.0.7"></script>
-  <script src="js/filter-state.js?v=2.0.7"></script>
-  <script src="js/filter-engine.js?v=2.0.7"></script>
-  <script src="js/kde.js?v=2.0.7"></script>
-  <script src="js/validation.js?v=2.0.7"></script>
-  <script src="js/map-view.js?v=2.0.7"></script>
-  <script src="js/charts-view.js?v=2.0.7"></script>
-  <script src="js/sidebar-view.js?v=2.0.7"></script>
-  <script src="js/panels-view.js?v=2.0.7"></script>
-  <script src="js/report-pdf.js?v=2.0.7"></script>
-  <script src="js/intro.js?v=2.0.7"></script>
-  <script src="js/app.js?v=2.0.7"></script>
+  <script src="js/config.js?v=2.0.8"></script>
+  <script src="js/normalize.js?v=2.0.8"></script>
+  <script src="js/util.js?v=2.0.8"></script>
+  <script src="js/data-loader.js?v=2.0.8"></script>
+  <script src="js/filter-state.js?v=2.0.8"></script>
+  <script src="js/filter-engine.js?v=2.0.8"></script>
+  <script src="js/kde.js?v=2.0.8"></script>
+  <script src="js/validation.js?v=2.0.8"></script>
+  <script src="js/map-view.js?v=2.0.8"></script>
+  <script src="js/charts-view.js?v=2.0.8"></script>
+  <script src="js/sidebar-view.js?v=2.0.8"></script>
+  <script src="js/panels-view.js?v=2.0.8"></script>
+  <script src="js/report-pdf.js?v=2.0.8"></script>
+  <script src="js/intro.js?v=2.0.8"></script>
+  <script src="js/app.js?v=2.0.8"></script>
 </body>
 </html>

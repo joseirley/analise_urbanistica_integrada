@@ -65,39 +65,39 @@ RESULTADO: 310 verificações OK, 0 falha(s)
 ✔ 00d Botão final "Ir para o relatório"
 ✔ 00e Botão abre o relatório
 ✔ 00f Botão "Introdução" volta para a introdução
-✔ 01 Carga inicial (3 camadas): KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 41/41
+✔ 01 Carga inicial (3 camadas): KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 51/51
 ✔ 01b Camada regional (EPSG:31983) com 10 polígonos, incluindo Hipercentro
-✔ 01c Gráfico Regional → Hipercentro: KPI 14/1, mapa 14/1, esperado 14/1, consistência 41/41
-✔ 02 Gráfico Regional → Centro-Sul: KPI 572/10, mapa 572/10, esperado 572/10, consistência 41/41
+✔ 01c Gráfico Regional → Hipercentro: KPI 14/1, mapa 14/1, esperado 14/1, consistência 51/51
+✔ 02 Gráfico Regional → Centro-Sul: KPI 572/10, mapa 572/10, esperado 572/10, consistência 51/51
 ✔ 02b Etiqueta de filtro ativo exibida
-✔ 03 + Gráfico Uso → Residencial (AND): KPI 412/0, mapa 412/0, esperado 412/0, consistência 41/41
-✔ 04 Clique novamente desmarca Residencial: KPI 572/10, mapa 572/10, esperado 572/10, consistência 41/41
+✔ 03 + Gráfico Uso → Residencial (AND): KPI 412/0, mapa 412/0, esperado 412/0, consistência 51/51
+✔ 04 Clique novamente desmarca Residencial: KPI 572/10, mapa 572/10, esperado 572/10, consistência 51/51
 ✔ 05 Destaque visual: selecionada em cor cheia, demais esmaecidas
 ✔ 05b Edificações e impacto no mesmo eixo de valores (eixos: ['x', 'y'])
-✔ 06 Limpar seleção individual do gráfico: KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 41/41
-✔ 07 Pampulha OU Oeste (seleção múltipla): KPI 1125/12, mapa 1125/12, esperado 1125/12, consistência 41/41
-✔ 08 Limpar filtros (global): KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 41/41
+✔ 06 Limpar seleção individual do gráfico: KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 51/51
+✔ 07 Pampulha OU Oeste (seleção múltipla): KPI 1125/12, mapa 1125/12, esperado 1125/12, consistência 51/51
+✔ 08 Limpar filtros (global): KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 51/51
 ✔ 08b Etiquetas zeradas
 ✔ 09b Botão da lista suspensa mostra a seleção
-✔ 09 Filtro lateral Bairro = Savassi: KPI 20/4, mapa 20/4, esperado 20/4, consistência 41/41
-✔ 10 Edificações Médias: KPI 177/29, mapa 177/29, esperado 177/29, consistência 42/42
-✔ 11 Médias + Regional Nordeste: KPI 12/3, mapa 12/3, esperado 12/3, consistência 42/42
-✔ 12 Desativar Médias retorna ao universo normal: KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 41/41
-✔ 13 Unidades residenciais 96–300: KPI 87/6, mapa 87/6, esperado 87/6, consistência 41/41
-✔ 14 População ≤ 500 (nulos excluídos): KPI 3326/6, mapa 3326/6, esperado 3326/6, consistência 41/41
-✔ 15 Enquadramento: estacionamento/400 vagas: KPI 3345/15, mapa 3345/15, esperado 3345/15, consistência 41/41
-✔ 16 Remover etiqueta de enquadramento: KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 41/41
-✔ 17 Empreendimento I:13 → edificações do bairro Palmares: KPI 7/1, mapa 7/1, esperado 7/1, consistência 43/43
+✔ 09 Filtro lateral Bairro = Savassi: KPI 20/4, mapa 20/4, esperado 20/4, consistência 51/51
+✔ 10 Edificações Médias: KPI 177/29, mapa 177/29, esperado 177/29, consistência 52/52
+✔ 11 Médias + Regional Nordeste: KPI 12/3, mapa 12/3, esperado 12/3, consistência 52/52
+✔ 12 Desativar Médias retorna ao universo normal: KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 51/51
+✔ 13 Unidades residenciais 96–300: KPI 87/6, mapa 87/6, esperado 87/6, consistência 51/51
+✔ 14 População ≤ 500 (nulos excluídos): KPI 3326/6, mapa 3326/6, esperado 3326/6, consistência 51/51
+✔ 15 Enquadramento: estacionamento/400 vagas: KPI 3345/15, mapa 3345/15, esperado 3345/15, consistência 51/51
+✔ 16 Remover etiqueta de enquadramento: KPI 3345/29, mapa 3345/29, esperado 3345/29, consistência 51/51
+✔ 17 Empreendimento I:13 → edificações do bairro Palmares: KPI 7/1, mapa 7/1, esperado 7/1, consistência 53/53
 ✔ 17b Painel comparativo com bairro identificado automaticamente
-✔ 18 Remover seleção → volta à visualização anterior (Centro-Sul): KPI 572/10, mapa 572/10, esperado 572/10, consistência 41/41
+✔ 18 Remover seleção → volta à visualização anterior (Centro-Sul): KPI 572/10, mapa 572/10, esperado 572/10, consistência 51/51
 ✔ 19 Quadro do ponto (impacto) com todos os campos, "Não informado" e formatação pt-BR
-✔ 20 Botão "Comparar" do quadro seleciona o empreendimento (Serra): KPI 57/1, mapa 57/1, esperado 57/1, consistência 43/43
+✔ 20 Botão "Comparar" do quadro seleciona o empreendimento (Serra): KPI 57/1, mapa 57/1, esperado 57/1, consistência 53/53
 ✔ 21 Quadro de edificação comum com navegação entre 3 registros do mesmo local
-✔ 22 Gráfico faixa de área 6.000–20.000: KPI 167/3, mapa 167/3, esperado 167/3, consistência 41/41
-✔ 23 Gráfico de grupos → Edificações médias: KPI 177/0, mapa 177/0, esperado 177/0, consistência 41/41
-✔ 24 Gráfico Uso → Não residencial: KPI 0/15, mapa 0/15, esperado 0/15, consistência 41/41
+✔ 22 Gráfico faixa de área 6.000–20.000: KPI 167/3, mapa 167/3, esperado 167/3, consistência 51/51
+✔ 23 Gráfico de grupos → Edificações médias: KPI 177/0, mapa 177/0, esperado 177/0, consistência 51/51
+✔ 24 Gráfico Uso → Não residencial: KPI 0/15, mapa 0/15, esperado 0/15, consistência 51/51
 ✔ 25 KDE ativado: 3345 edificações, raio 800 m
-✔ 26 Raio alterado → superfície recalculada (3.345 edificações · raio 1.500 m · célula 120 m · 43 ms)
+✔ 26 Raio alterado → superfície recalculada (3.345 edificações · raio 1.500 m · célula 120 m · 41 ms)
 ✔ 27 Opacidade do KDE ajustada sem alterar resultados
 ✔ 28 KDE acompanha o filtro (Barreiro: 334 edificações)
 ✔ 29 Troca para Satellite preserva zoom, centro e resultados
@@ -106,9 +106,10 @@ RESULTADO: 310 verificações OK, 0 falha(s)
 ✔ 31 Desligar camada e ajustar opacidades não alteram indicadores
 ✔ 32 Destaque: 3193 registros fora do filtro exibidos em cinza
 ✔ 33 Clique no polígono da regional aplica filtro (comuns=334)
-✔ 33b Empreendimento I:20 (Bandeirantes, bairro sem médias): KPI 70/1, mapa 70/1, esperado 70/1, consistência 44/44
-✔ 33c Comparativo usa todas as comuns do bairro (70 comuns, 0 médias) × impacto, valores = referência
-✔ 33d Comparativo sem filtro: ['3.345', '177', '29'] registros (comuns, médias, impacto)
+✔ 33b Empreendimento I:20 (Bandeirantes, bairro sem médias): KPI 70/1, mapa 70/1, esperado 70/1, consistência 54/54
+✔ 33c Comparativo do bairro sem médias, com Total (['70', '0', '1', '71']) = referência
+✔ 33d Comparativo sem filtro: ['3.168', '177', '29', '3.374'] registros (comuns exc. médias, médias, impacto, total)
+✔ 33e Cartões com comuns, médias e impacto separados = referência [22714, 18477, 4220]
 ✔ 34 Distribuição de und: comuns 22714 + médias 18477 = 41191; impacto 4220 = 4220
 ✔ 34 Distribuição de vagas: comuns 37651 + médias 25675 = 63326; impacto 15084 = 15084
 ✔ 34 Distribuição de area: comuns 2946094 + médias 1875950 = 4822044; impacto 1214411 = 1214411
@@ -116,11 +117,11 @@ RESULTADO: 310 verificações OK, 0 falha(s)
 ✔ 35 Ordem da barra lateral: ['🗺️ Camadas', 'LIMPAR', '🎯 Filtro especial']
 ✔ 36 Cabeçalho sem consistência/qualidade/limpar
 ✔ 37 Informativo "Dados de novembro/2026" no cabeçalho
-✔ 38 PDF gerado: relatorio_edificacoes_impacto_20261125_1427.pdf (7 páginas, 221 KB)
+✔ 38 PDF gerado: relatorio_edificacoes_impacto_20261130_0913.pdf (7 páginas, 224 KB)
 ✔ 39 Conteúdo do PDF: seções, empreendimento, referência e valores iguais à tela
 ✔ 35 Nenhum erro de JavaScript durante os testes
 
-RESULTADO INTERFACE: 60/60 testes OK
+RESULTADO INTERFACE: 61/61 testes OK
 ```
 
 ## 3. Não testado neste ambiente

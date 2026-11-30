@@ -24,21 +24,22 @@
 
     // ---------- KPIs ----------
     kpis(f) {
-      const c = FE.totais(f.comuns), i = FE.totais(f.impacto);
-      const nMedias = f.comuns.filter(r => r.media).length;
+      // Três grupos exclusivos: comuns (exceto médias), médias e impacto
+      const med = f.comuns.filter(r => r.media), dem = f.comuns.filter(r => !r.media);
+      const c = FE.totais(f.comuns), d = FE.totais(dem), m = FE.totais(med), i = FE.totais(f.impacto);
       const set = (id, v) => { document.getElementById(id).textContent = v; };
-      set('kN_comuns', Util.fmt(c.n));
-      set('kN_medias', Util.fmt(nMedias));
-      set('kN_medias_pct', c.n ? `${Util.fmtPct(FE.pct(nMedias, c.n))} das comuns filtradas` : '—');
+      set('kN_comuns', Util.fmt(d.n));
+      set('kN_medias', Util.fmt(m.n));
+      set('kN_medias_pct', c.n ? `${Util.fmtPct(FE.pct(m.n, c.n))} do total de edificações comuns` : '—');
       set('kN_impacto', Util.fmt(i.n));
       FE.VARS.forEach(v => {
-        const casas = v === 'area' ? 0 : 0;
-        set(`k_${v}_c`, Util.fmt(c[v], casas));
-        set(`k_${v}_i`, Util.fmt(i[v], casas));
+        set(`k_${v}_c`, Util.fmt(d[v]));
+        set(`k_${v}_m`, Util.fmt(m[v]));
+        set(`k_${v}_i`, Util.fmt(i[v]));
         const semInf = i.n - i[v + '_inf'];
         set(`k_${v}_nota`, semInf > 0 ? `${semInf} emp. de impacto sem valor informado` : '');
       });
-      return { comuns: c, impacto: i, nMedias };
+      return { comuns: c, demais: d, medias: m, impacto: i, nMedias: m.n };
     }
 
     // ---------- Filtros ativos ----------
@@ -113,9 +114,12 @@
       const media = (t, v) => t[v + '_inf'] ? t[v] / t[v + '_inf'] : null;
       const casas = v => v === 'area' ? 0 : 0;
       const cel = (val, cls = '', c = 0) => `<td class="num ${cls}">${val === null ? '—' : Util.fmt(val, c)}</td>`;
-      const linhasTot = `<tr><td>Registros</td>${cel(tc.n)}${cel(tm.n, 'med')}${cel(ti.n, 'imp')}</tr>` +
-        FE.VARS.map(v => `<tr><td>${V[v].rotulo}${v === 'area' ? ' (m²)' : ''}</td>${cel(tc[v], '', casas(v))}${cel(tm[v], 'med', casas(v))}${cel(ti[v], 'imp', casas(v))}</tr>`).join('');
-      const linhasMed = FE.VARS.map(v => `<tr><td>${V[v].rotulo}</td>${cel(media(tc, v), '', 1)}${cel(media(tm, v), 'med', 1)}${cel(media(ti, v), 'imp', 1)}</tr>`).join('');
+      // Grupos exclusivos (somam o Total): comuns exceto médias | médias | impacto | total
+      const tt = FE.totais(f.comuns.concat(f.impacto));
+      const grupos = [[td, ''], [tm, 'med'], [ti, 'imp'], [tt, 'tot']];
+      const linhasTot = `<tr><td>Registros</td>${grupos.map(([t, cls]) => cel(t.n, cls)).join('')}</tr>` +
+        FE.VARS.map(v => `<tr><td>${V[v].rotulo}${v === 'area' ? ' (m²)' : ''}</td>${grupos.map(([t, cls]) => cel(t[v], cls, casas(v))).join('')}</tr>`).join('');
+      const linhasMed = FE.VARS.map(v => `<tr><td>${V[v].rotulo}</td>${grupos.map(([t, cls]) => cel(t.n ? media(t, v) : null, cls, 1)).join('')}</tr>`).join('');
 
       // Barras 100%: participação de cada grupo no total (comuns + impacto)
       const barra = (rot, a, b, c) => {
@@ -134,15 +138,15 @@
         ? '<p class="aviso-med">Não há edificações médias neste universo: a comparação usa todas as edificações comuns.</p>' : '';
       box.innerHTML = `${semMedias}
         <table class="cmp-tab cmp3">
-          <thead><tr><th></th><th class="th-com">Comuns<br>(todas)</th><th class="th-med">das quais<br>médias</th><th class="th-imp">Impacto</th></tr></thead>
+          <thead><tr><th></th><th class="th-com">Comuns<br>(exc. médias)</th><th class="th-med">Médias</th><th class="th-imp">Impacto</th><th class="th-tot">Total</th></tr></thead>
           <tbody>${linhasTot}</tbody>
-          <tbody class="sub"><tr><td colspan="4">Média por registro</td></tr>${linhasMed}</tbody>
+          <tbody class="sub"><tr><td colspan="5">Média por registro</td></tr>${linhasMed}</tbody>
         </table>
         <div class="stk-leg"><span class="dot com"></span>comuns (exceto médias) <span class="dot med"></span>médias <span class="dot imp"></span>impacto</div>
         ${barra('Registros', td.n, tm.n, ti.n)}
         ${FE.VARS.map(v => barra(V[v].rotulo, td[v], tm[v], ti[v])).join('')}
         <p class="nota">Universo: todos os filtros ativos. Com um empreendimento selecionado, compara o empreendimento com as edificações comuns do seu bairro. Médias por registro consideram apenas registros com valor informado.</p>`;
-      return { comuns: tc, medias: tm, demais: td, impacto: ti };
+      return { comuns: tc, medias: tm, demais: td, impacto: ti, total: tt };
     }
   }
 

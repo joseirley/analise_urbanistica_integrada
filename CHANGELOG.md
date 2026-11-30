@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 2.0.8 — novembro/2026
+- Cartões superiores: edificações médias separadas. O cartão "Edificações comuns" passa a contar só as comuns que não são médias; os cartões de unidades residenciais, vagas, área construída e população estimada mostram comuns (exceto médias), médias e impacto.
+- Tabela comparativa com coluna **Total** à direita, usando os três grupos exclusivos (comuns exceto médias, médias, impacto), também no relatório PDF.
+- Títulos dos gráficos de distribuição: "Quantidade de unidades residenciais por faixa", "Quantidade de vagas por faixa", "Total de área construída (m²) por faixa" e "Quantidade de população estimada por faixa".
+
 ## 2.0.7 — novembro/2026
 - Edificações comuns e médias com contorno escuro mais marcante, para não se confundirem com elementos do mapa de fundo Street.
 - Mapa de fundo Satellite com as vias e seus nomes sobrepostos à imagem (Esri World Transportation).

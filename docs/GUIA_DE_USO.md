@@ -31,13 +31,13 @@ O endereço do painel abre numa **página de introdução**, que explica o objet
 ## Área central
 
 - **Filtros ativos**: etiquetas de tudo o que está filtrado. Clique no **×** para remover uma etiqueta.
-- **Indicadores**: quantidades e totais de edificações comuns (azul) e de empreendimentos de impacto (vermelho).
+- **Indicadores**: quantidades e totais separados em edificações comuns exceto médias (azul), edificações médias (laranja) e empreendimentos de impacto (vermelho).
 - **Mapa**: clique num ponto para ver regional, bairro, unidades, vagas, área, população, uso e enquadramento. Quando há vários registros no mesmo local, use as setas ‹ ›. Nos empreendimentos de impacto, o botão **Comparar com edificações do bairro** seleciona o empreendimento. O seletor **Street/Satellite** fica no canto superior direito.
 
 ## Comparativos (à direita do mapa)
 
 - **Empreendimento × edificações comuns do bairro**: valores do empreendimento, a soma e a média das comuns do bairro e a razão empreendimento ÷ comuns.
-- **Edificações comuns × médias × empreendimentos de impacto**: totais, média por registro e barras de participação de cada grupo. Funciona mesmo quando não há edificações médias no recorte.
+- **Edificações comuns × médias × empreendimentos de impacto**: totais e média por registro de cada grupo (comuns exceto médias, médias e impacto) e coluna **Total**, além das barras de participação. Funciona mesmo quando não há edificações médias no recorte.
 
 ## Gráficos
 

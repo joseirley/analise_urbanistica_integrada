@@ -48,6 +48,10 @@
         });
       });
       ok(kpis.nMedias === filtrado.comuns.filter(r => r.media).length && kpis.nMedias <= kpis.comuns.n, 'KPI edificações médias ≤ comuns');
+      if (kpis.demais && kpis.medias) {
+        ok(kpis.demais.n + kpis.medias.n === kpis.comuns.n, 'KPI: comuns (exceto médias) + médias = total de comuns');
+        FE.VARS.forEach(v => ok(igual(kpis.demais[v] + kpis.medias[v], kpis.comuns[v]), `KPI ${v}: comuns (exceto médias) + médias = total de comuns`));
+      }
     }
 
     // 4) Mapa: registros desenhados = registros filtrados
@@ -83,6 +87,10 @@
       ok(c.comuns.n === filtrado.comuns.length && c.impacto.n === filtrado.impacto.length &&
         c.demais.n + c.medias.n === c.comuns.n, 'Comparativo: comuns = demais + médias; impacto = filtrado');
       FE.VARS.forEach(v => ok(igual(c.demais[v] + c.medias[v], c.comuns[v]), `Comparativo: ${v} demais + médias = comuns`));
+      if (c.total) {
+        ok(c.total.n === c.demais.n + c.medias.n + c.impacto.n, 'Comparativo: coluna Total = soma dos grupos (registros)');
+        FE.VARS.forEach(v => ok(igual(c.total[v], c.demais[v] + c.medias[v] + c.impacto[v]), `Comparativo: Total de ${v} = soma dos grupos`));
+      }
     }
 
     // 6) KDE: pontos usados = edificações comuns filtradas; massa conservada

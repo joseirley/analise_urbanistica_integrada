@@ -46,7 +46,8 @@ for (const [nome, c] of Object.entries(ref.cenarios)) {
   });
   chk(f.comuns.filter(r => r.media).length === e.medias, `${nome}: médias`);
   // Verificador de consistência em tempo de execução também deve passar
-  const kp = { comuns: FE.totais(f.comuns), impacto: FE.totais(f.impacto), nMedias: f.comuns.filter(r => r.media).length };
+  const kp = { comuns: FE.totais(f.comuns), impacto: FE.totais(f.impacto), nMedias: f.comuns.filter(r => r.media).length,
+    demais: FE.totais(f.comuns.filter(r => !r.media)), medias: FE.totais(f.comuns.filter(r => r.media)) };
   const v = VAL.verificar({ dados, s, filtrado: f, kpis: kp, mapa: { comuns: f.comuns.length, impacto: f.impacto.length } });
   chk(v.falhas === 0, `${nome}: validação em tempo de execução com ${v.falhas} falha(s)`);
   console.log(`${falha === antes ? '✔' : '✖'} ${nome.padEnd(48)} comuns=${String(f.comuns.length).padStart(5)} impacto=${String(f.impacto.length).padStart(3)}`);
