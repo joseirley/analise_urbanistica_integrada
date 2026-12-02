@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 2.0.11 — dezembro/2026
+- Correção: a população estimada é baseada na população média por domicílio do **bairro** (IBGE, Censo 2022), e não do setor censitário. Texto corrigido na introdução, na explicação do gráfico de população, nas notas do relatório PDF e na metodologia.
+
 ## 2.0.10 — dezembro/2026
 - Base de licenciamento de impacto atualizada: 38 empreendimentos (9 novos) e novos campos `licenciamento` e `ano_baixa`.
 - Quadro do ponto do empreendimento de impacto: Licenciamento, Ano do PLU, Ano da baixa e Observação.

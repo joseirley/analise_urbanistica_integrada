@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Painel v2 – Edificações Comuns × Empreendimentos de Impacto | DALU / Suplan PBH</title>
-  <link rel="stylesheet" href="lib/leaflet.css?v=2.0.10">
-  <link rel="stylesheet" href="css/styles.css?v=2.0.10">
-  <script src="lib/leaflet.js?v=2.0.10"></script>
-  <script src="lib/chart.min.js?v=2.0.10"></script>
-  <script src="lib/proj4.js?v=2.0.10"></script>
-  <script src="lib/pdf-lib.min.js?v=2.0.10"></script>
+  <link rel="stylesheet" href="lib/leaflet.css?v=2.0.11">
+  <link rel="stylesheet" href="css/styles.css?v=2.0.11">
+  <script src="lib/leaflet.js?v=2.0.11"></script>
+  <script src="lib/chart.min.js?v=2.0.11"></script>
+  <script src="lib/proj4.js?v=2.0.11"></script>
+  <script src="lib/pdf-lib.min.js?v=2.0.11"></script>
 </head>
 <body>
   <!-- ================= INTRODUÇÃO (página de entrada) ================= -->
@@ -103,7 +103,7 @@
           <div class="ic"><h4>Sistema de referência</h4><p>O SRC é lido de cada arquivo. As coordenadas são convertidas para WGS 84 apenas para desenhar o mapa; distâncias e densidade são calculadas em metros (UTM). Todos os pontos caem dentro da regional informada no atributo.</p></div>
           <div class="ic"><h4>Uso</h4><p>Grafias diferentes (RESIDENCIAL, Residencial…) foram unificadas em três categorias: <b>Residencial</b>, <b>Não residencial</b> e <b>Misto</b>.</p></div>
           <div class="ic"><h4>Enquadramento</h4><p>O campo original combina critérios separados por "/" e tem redações variadas. Cada critério foi associado a uma categoria única, e cada empreendimento pode ter mais de uma.</p><ul class="intro-enq" id="introEnq"></ul></div>
-          <div class="ic"><h4>População estimada</h4><p>É calculada a partir da <b>população média por domicílio do setor censitário do IBGE</b> (Censo Demográfico 2022) em que a edificação está: número de unidades residenciais × população média por domicílio do setor, arredondado. Nos empreendimentos de impacto, o valor vem informado na base de estudo, onde estava em texto e foi convertido para número.</p></div>
+          <div class="ic"><h4>População estimada</h4><p>É calculada a partir da <b>população média por domicílio do bairro</b> em que a edificação está (IBGE, Censo Demográfico 2022): número de unidades residenciais × população média por domicílio do bairro, arredondado. Nos empreendimentos de impacto, o valor vem informado na base de estudo, onde estava em texto e foi convertido para número.</p></div>
           <div class="ic"><h4>Valores não informados</h4><p>Aparecem como "Não informado" (por exemplo, unidades residenciais de empreendimentos não residenciais). Nas somas contam como zero; nas médias por registro, entram só os registros com valor.</p></div>
           <div class="ic"><h4>Bairros e coordenadas</h4><p>Alguns bairros se estendem por duas regionais; na comparação por bairro, considera-se o bairro inteiro. Edificações com as mesmas coordenadas aparecem como um único ponto, com navegação entre os registros.</p></div>
         </div>
@@ -148,7 +148,7 @@
         <ul class="intro-lista">
           <li>Os dados refletem a situação de <b class="js-ref">novembro/2026</b>; aprovações posteriores não estão incluídas.</li>
           <li>As edificações comuns seguem a Lei nº 11.181/2019, mas parte dos empreendimentos de impacto pode ter sido licenciada pelos parâmetros da Lei nº 9.959/2010, por direito de protocolo. Considere essa diferença de legislação ao comparar os grupos.</li>
-          <li>A população estimada é uma aproximação, a partir da população média por domicílio do setor censitário (IBGE, Censo 2022); não é uma contagem de moradores.</li>
+          <li>A população estimada é uma aproximação, a partir da população média por domicílio do bairro (IBGE, Censo 2022); não é uma contagem de moradores.</li>
           <li>Edificação média é um critério analítico deste estudo, que sinaliza proximidade aos limiares de impacto; não equivale a enquadramento legal.</li>
           <li>Os enquadramentos foram agrupados em categorias-resumo; o texto legal completo está na base original.</li>
           <li>Consistência: a cada interação, o painel reconta os registros e confere indicadores, mapa, gráficos e comparativos. Os resultados também foram validados por um cálculo independente.</li>
@@ -389,7 +389,7 @@
           <div class="ch-box"><canvas id="chFaixa_area"></canvas></div>
         </div>
         <div class="ch-card" data-chart="faixa_pop">
-          <div class="ch-h"><span>Quantidade de população estimada por faixa</span><span class="ch-ajuda" tabindex="0" role="button" aria-label="Explicação do gráfico">?<span class="ch-ajuda-txt" role="tooltip">Cada barra soma a população estimada das edificações de uma faixa. A faixa (eixo X) é definida pela população estimada de cada edificação (unidades residenciais × população média por domicílio do setor censitário, IBGE 2022); a altura (eixo Y) é a população total das edificações daquela faixa. As cores separam edificações comuns (exceto médias), edificações médias e empreendimentos de impacto, todas no mesmo eixo.</span></span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_pop">limpar</button></div>
+          <div class="ch-h"><span>Quantidade de população estimada por faixa</span><span class="ch-ajuda" tabindex="0" role="button" aria-label="Explicação do gráfico">?<span class="ch-ajuda-txt" role="tooltip">Cada barra soma a população estimada das edificações de uma faixa. A faixa (eixo X) é definida pela população estimada de cada edificação (unidades residenciais × população média por domicílio do bairro, IBGE 2022); a altura (eixo Y) é a população total das edificações daquela faixa. As cores separam edificações comuns (exceto médias), edificações médias e empreendimentos de impacto, todas no mesmo eixo.</span></span><span class="chart-sel"></span><button type="button" class="lnk" data-limpar-dim="faixa_pop">limpar</button></div>
           <div class="ch-box"><canvas id="chFaixa_pop"></canvas></div>
         </div>
       </section>
@@ -402,20 +402,20 @@
     </main>
   </div>
 
-  <script src="js/config.js?v=2.0.10"></script>
-  <script src="js/normalize.js?v=2.0.10"></script>
-  <script src="js/util.js?v=2.0.10"></script>
-  <script src="js/data-loader.js?v=2.0.10"></script>
-  <script src="js/filter-state.js?v=2.0.10"></script>
-  <script src="js/filter-engine.js?v=2.0.10"></script>
-  <script src="js/kde.js?v=2.0.10"></script>
-  <script src="js/validation.js?v=2.0.10"></script>
-  <script src="js/map-view.js?v=2.0.10"></script>
-  <script src="js/charts-view.js?v=2.0.10"></script>
-  <script src="js/sidebar-view.js?v=2.0.10"></script>
-  <script src="js/panels-view.js?v=2.0.10"></script>
-  <script src="js/report-pdf.js?v=2.0.10"></script>
-  <script src="js/intro.js?v=2.0.10"></script>
-  <script src="js/app.js?v=2.0.10"></script>
+  <script src="js/config.js?v=2.0.11"></script>
+  <script src="js/normalize.js?v=2.0.11"></script>
+  <script src="js/util.js?v=2.0.11"></script>
+  <script src="js/data-loader.js?v=2.0.11"></script>
+  <script src="js/filter-state.js?v=2.0.11"></script>
+  <script src="js/filter-engine.js?v=2.0.11"></script>
+  <script src="js/kde.js?v=2.0.11"></script>
+  <script src="js/validation.js?v=2.0.11"></script>
+  <script src="js/map-view.js?v=2.0.11"></script>
+  <script src="js/charts-view.js?v=2.0.11"></script>
+  <script src="js/sidebar-view.js?v=2.0.11"></script>
+  <script src="js/panels-view.js?v=2.0.11"></script>
+  <script src="js/report-pdf.js?v=2.0.11"></script>
+  <script src="js/intro.js?v=2.0.11"></script>
+  <script src="js/app.js?v=2.0.11"></script>
 </body>
 </html>
