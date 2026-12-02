@@ -6,7 +6,7 @@ Este documento descreve como o painel lê, trata e agrega os dados. Os arquivos 
 
 | Camada | Arquivo | Registros | SRC |
 |---|---|---|---|
-| Empreendimentos de impacto | `base/empreendimento_impacto_estudo_2.geojson` | 29 | SIRGAS 2000 / UTM 23S (EPSG:31983) |
+| Empreendimentos de impacto | `base/empreendimento_impacto_estudo_2.geojson` | 38 | SIRGAS 2000 / UTM 23S (EPSG:31983) |
 | Edificações comuns | `base/edificacoes_2.geojson` | 3.345 | EPSG:31983 |
 | Regionais | `base/regional.geojson` | 10 | EPSG:31983 |
 
@@ -30,6 +30,9 @@ O SRC é lido do próprio GeoJSON (`crs.properties.name`). As geometrias são re
 | Enquadramento | — | `enquadramento` | Uniformizado (ver 3.2) |
 | Situação do alvará | `situacao_alvara` | — | Resumida no quadro do ponto |
 | Ano do PLU | — | `ano_plu` | Exibido no quadro do ponto |
+| Licenciamento | — | `licenciamento` | Urbanístico, Ambiental ou Quase impacto; exibido no quadro do ponto |
+| Ano da baixa | — | `ano_baixa` | Exibido no quadro do ponto |
+| Observação | — | `observacao` | Exibida no quadro do ponto |
 
 ## 3. Tratamentos
 
@@ -49,6 +52,9 @@ O campo combina critérios separados por "/" e tem grafias variadas. Cada crité
 | Parcelamento vinculado (lote > 10.000 m² ou quarteirão > 200 m) |
 | Casa de shows e espetáculos |
 | Gestão de instalações de esportes |
+| Edificação de uso misto com mais de 20.000 m² |
+| Licenciamento ambiental |
+| Quase impacto |
 
 ### 3.3 População estimada
 A população estimada é calculada a partir da **população média por domicílio do setor censitário do IBGE (Censo Demográfico 2022)** em que a edificação está: número de unidades residenciais × população média por domicílio particular ocupado do setor (campo `pop_media_domicilio_particular_ocupado`), arredondado. Nas edificações comuns, o valor confere com esse cálculo em 3.344 dos 3.345 registros. Nos empreendimentos de impacto, o valor vem informado na base de estudo, em texto, e é convertido para número. É uma aproximação, não uma contagem de moradores.

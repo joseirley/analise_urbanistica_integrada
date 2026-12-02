@@ -213,10 +213,12 @@
           ${linha(V.pop.rotulo, valor(r.pop, 'pop'))}
           ${linha('Uso', Util.esc(r.uso || Util.NI))}
           ${imp ? linha('Enquadramento', r.enq.length ? '<ul>' + r.enq.map(e => `<li>${Util.esc(e)}</li>`).join('') + '</ul>' : Util.NI) : ''}
-          ${imp && r.extras.ano ? linha('Ano do PLU', r.extras.ano) : ''}
+          ${imp ? linha('Licenciamento', Util.esc(r.extras.licenciamento || Util.NI)) : ''}
+          ${imp ? linha('Ano do PLU', r.extras.ano ? r.extras.ano : `<span class="ni">${Util.NI}</span>`) : ''}
+          ${imp ? linha('Ano da baixa', r.extras.anoBaixa ? r.extras.anoBaixa : `<span class="ni">${Util.NI}</span>`) : ''}
           ${!imp && r.extras.situacao ? linha('Situação do alvará', Util.esc(r.extras.situacao)) : ''}
         </table>
-        ${imp && r.extras.observacao ? `<div class="pp-obs">ⓘ ${Util.esc(r.extras.observacao)}</div>` : ''}
+        ${imp ? `<div class="pp-obs"><b>Observação:</b> ${r.extras.observacao ? Util.esc(r.extras.observacao) : `<span class="ni">${Util.NI}</span>`}</div>` : ''}
         ${imp ? `<button type="button" class="pp-btn" data-comparar="${Util.esc(r.uid)}">Comparar com edificações do bairro</button>` : ''}
       </div>`;
       return html;

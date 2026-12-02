@@ -48,7 +48,7 @@ Os mapas de fundo (OpenStreetMap e Esri) exigem internet; filtros, gráficos e r
 
 O site é publicado pelo GitHub Pages a partir da **raiz do branch `main`**. Qualquer alteração enviada ao `main` é publicada automaticamente em alguns minutos. O arquivo `.nojekyll` faz o Pages servir os arquivos como estão.
 
-**Cache do navegador:** no `index.html`, os arquivos CSS e JS são carregados com um número de versão (`?v=2.0.8`). A cada nova publicação, aumente esse número (buscar e substituir no `index.html`), para que os navegadores não misturem a página nova com estilos ou scripts antigos guardados em cache.
+**Cache do navegador:** no `index.html`, os arquivos CSS e JS são carregados com um número de versão (`?v=2.0.10`). A cada nova publicação, aumente esse número (buscar e substituir no `index.html`), para que os navegadores não misturem a página nova com estilos ou scripts antigos guardados em cache.
 
 ---
 
@@ -98,7 +98,7 @@ A versão anterior continua publicada em: https://joseirley.github.io/analise_ur
 
 | Camada | Arquivo | Registros | Geometria | SRC |
 |---|---|---|---|---|
-| Empreendimentos de impacto | `base/empreendimento_impacto_estudo_2.geojson` | 29 | MultiPoint | EPSG:31983 |
+| Empreendimentos de impacto | `base/empreendimento_impacto_estudo_2.geojson` | 38 (licenciamento urbanístico, ambiental e quase impacto) | MultiPoint | EPSG:31983 |
 | Edificações comuns | `base/edificacoes_2.geojson` | 3.345 | MultiPoint | EPSG:31983 |
 | Regionais | `base/regional.geojson` | 10 (inclui Hipercentro) | Polygon | EPSG:31983 |
 
@@ -111,7 +111,7 @@ O SRC é lido de cada arquivo. As camadas são reprojetadas para WGS 84 apenas p
 ## Qualidade e validação
 
 - Um script **independente em Python** (`tests/referencia_python.py`) recalcula 22 cenários de filtro direto dos GeoJSON. O motor do painel reproduz os mesmos registros e as mesmas somas: **310/310 verificações**.
-- **61 testes de interface** no navegador (Playwright) percorrem a introdução e clicam em gráficos, filtros, mapa, kernel, mapa de fundo e relatório PDF.
+- **66 testes de interface** no navegador (Playwright) percorrem a introdução e clicam em gráficos, filtros, mapa, kernel, mapa de fundo e relatório PDF.
 - A cada interação, o painel reconta o universo filtrado e confere indicadores, pontos do mapa, gráficos, comparativo e kernel. As divergências aparecem no console do navegador (F12).
 
 Detalhes em [tests/RESULTADO_TESTES.md](tests/RESULTADO_TESTES.md).

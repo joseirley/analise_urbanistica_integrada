@@ -29,6 +29,19 @@
     { k: 'impacto', rotulo: 'Empreendimentos de impacto', cor: C.impacto, f: r => r.tipo === 'impacto' }
   ];
 
+  // Títulos dos eixos dos gráficos de faixa
+  const EIXOS = {
+    und: { x: 'Faixa de unidades residenciais por edificação', y: 'Unidades residenciais (soma)' },
+    vagas: { x: 'Faixa de vagas por edificação', y: 'Vagas (soma)' },
+    area: { x: 'Faixa de área construída por edificação (m²)', y: 'Área construída (m², soma)' },
+    pop: { x: 'Faixa de população estimada por edificação', y: 'População estimada (soma)' }
+  };
+  const TITULO_METRICA = {
+    n: 'Quantidade de registros', und: 'Unidades residenciais (soma)', vagas: 'Vagas (soma)',
+    area: 'Área construída (m², soma)', pop: 'População estimada (soma)'
+  };
+  const tituloEixo = texto => ({ display: true, text: texto, color: '#475569', font: { size: 10.5, weight: '600' } });
+
   function quebrar(txt, max = 30) {
     const out = []; let l = '';
     String(txt).split(' ').forEach(w => {
@@ -64,19 +77,25 @@
       const faixa = v => ({
         id: 'faixa_' + v, dim: 'faixa_' + v, canvas: 'chFaixa_' + v, horizontal: false,
         cats: () => CONFIG.faixas[v].filter(b => b.k !== 'ni').map(b => ({ k: b.k, rotulo: b.rotulo })),
-        catDe: r => r.faixa[v], series: SERIES_GRUPOS, metrica: () => v
+        catDe: r => r.faixa[v], series: SERIES_GRUPOS, metrica: () => v,
+        tituloCat: EIXOS[v].x, tituloVal: () => EIXOS[v].y
       });
       return [
         { id: 'regional', dim: 'regional', canvas: 'chRegional', horizontal: true, series: SERIES_CMI,
+          tituloCat: 'Regional', tituloVal: () => 'Quantidade de registros',
           cats: () => regionais.map(k => ({ k, rotulo: Util.titulo(k) })), catDe: r => r.regional, ordenar: 'comuns' },
         { id: 'bairro', dim: 'bairro', canvas: 'chBairro', horizontal: true, series: SERIES_CMI, topN: 15,
+          tituloCat: 'Bairro', tituloVal: () => 'Quantidade de registros',
           cats: () => bairros.map(k => ({ k, rotulo: k })), catDe: r => r.bairro, ordenar: () => this.ordBairro },
         { id: 'uso', dim: 'uso', canvas: 'chUso', horizontal: false, series: SERIES_CI,
+          tituloCat: 'Uso', tituloVal: () => 'Quantidade de registros',
           cats: () => CONFIG.usos.map(k => ({ k, rotulo: k })), catDe: r => r.uso },
         { id: 'enq', dim: 'enq', canvas: 'chEnq', horizontal: true, multivalorado: true, semEscala: true,
+          tituloCat: 'Enquadramento', tituloVal: () => 'Quantidade de empreendimentos de impacto',
           series: [SERIES_CI[1]], cats: () => enqs.map(k => ({ k, rotulo: quebrar(k, 34) })), catDe: r => r.enq, ordenar: 'impacto' },
         faixa('und'), faixa('vagas'), faixa('area'), faixa('pop'),
         { id: 'grupo', dim: 'grupo', canvas: 'chGrupo', horizontal: false, semEscala: true,
+          tituloCat: 'Grupo', tituloVal: () => TITULO_METRICA[this.metGrupo],
           series: [{ k: 'grupos', rotulo: 'Grupo', cor: null, f: () => true }],
           cats: () => CONFIG.grupos.map(g => ({ k: g.k, rotulo: quebrar(g.rotulo, 20) })), catDe: r => r.grupo,
           metrica: () => this.metGrupo, coresCat: { comum_demais: C.comum, media: C.media, impacto: C.impacto } }
@@ -144,8 +163,10 @@
           scales: {
             // Eixo ÚNICO para todas as séries: a proporção entre as barras é comparável diretamente
             [eixoVal]: { beginAtZero: true, grid: { color: '#eef2f7' },
-              ticks: { precision: 0, callback: v => this.escala === 'pct' && !d.semEscala ? v + '%' : Util.compacto(v) } },
-            [eixoCat]: { grid: { display: false }, ticks: { autoSkip: false, font: { size: 10 } } },
+              ticks: { precision: 0, callback: v => this.escala === 'pct' && !d.semEscala ? v + '%' : Util.compacto(v) },
+              ...(d.tituloVal ? { title: tituloEixo(d.tituloVal()) } : {}) },
+            [eixoCat]: { grid: { display: false }, ticks: { autoSkip: false, font: { size: 10 } },
+              ...(d.tituloCat ? { title: tituloEixo(d.tituloCat) } : {}) },
           },
           onClick: (evt) => {
             const els = ch.getElementsAtEventForMode(evt, 'index', { intersect: false, axis: eixoCat }, true);
@@ -192,6 +213,11 @@
         const temSel = sel.size > 0;
         ch._keys = cats.map(c => c.k);
         ch.data.labels = cats.map(c => c.rotulo);
+        if (d.tituloVal) {   // título do eixo de valores (y nos verticais, x nos horizontais), conforme escala e métrica
+          const base = d.tituloVal();
+          ch.options.scales[d.horizontal ? 'x' : 'y'].title.text = this.escala === 'pct' && !d.semEscala
+            ? `${base.replace(' (soma)', '').replace(', soma', '')} – % do total do grupo` : base;
+        }
         ch._meta = { bruto: {}, tot };
         d.series.forEach((se, i) => {
           const bruto = cats.map(c => porSerie[se.k][c.k] || 0);

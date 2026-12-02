@@ -52,7 +52,8 @@
         pop: 'pop_estimada',              // armazenado como texto na origem
         uso: 'uso',
         enquadramento: 'enquadramento',
-        extras: { ano: 'ano_plu', zoneamento: 'zoneamento', processo: 'num_olei', observacao: 'observacao' }
+        extras: { ano: 'ano_plu', zoneamento: 'zoneamento', processo: 'num_olei', observacao: 'observacao',
+          licenciamento: 'licenciamento', anoBaixa: 'ano_baixa' }
       },
       regional: { nome: 'nome_regional', sigla: 'sigla' }
     },

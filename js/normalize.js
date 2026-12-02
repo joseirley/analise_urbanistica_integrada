@@ -63,7 +63,10 @@
     HIPER: 'Hipermercado',
     PARC: 'Parcelamento vinculado (lote > 10.000 m² ou quarteirão > 200 m)',
     SHOW: 'Casa de shows e espetáculos',
-    ESPORTE: 'Gestão de instalações de esportes'
+    ESPORTE: 'Gestão de instalações de esportes',
+    MISTO20: 'Edificação de uso misto com mais de 20.000 m²',
+    AMBIENTAL: 'Licenciamento ambiental',
+    QUASE: 'Quase impacto'
   };
 
   /** Classifica um trecho de enquadramento em uma categoria canônica. */
@@ -78,6 +81,9 @@
     if (k.includes('HIPERMERCADO')) return { cat: ENQ.HIPER, mapeado: true };
     if (k.includes('CASA DE SHOW')) return { cat: ENQ.SHOW, mapeado: true };
     if (k.includes('INSTALACOES DE ESPORTE')) return { cat: ENQ.ESPORTE, mapeado: true };
+    if (k.includes('USO MISTO') && /20\.?000/.test(k)) return { cat: ENQ.MISTO20, mapeado: true };
+    if (k === 'AMBIENTAL' || k.startsWith('LICENCIAMENTO AMBIENTAL')) return { cat: ENQ.AMBIENTAL, mapeado: true };
+    if (k.startsWith('QUASE IMPACTO')) return { cat: ENQ.QUASE, mapeado: true };
     // Não reconhecido: mantém o texto limpo para não perder informação
     return { cat: limpo(trecho).replace(/^[-–•\s]+/, ''), mapeado: false };
   }

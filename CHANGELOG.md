@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 2.0.10 — dezembro/2026
+- Base de licenciamento de impacto atualizada: 38 empreendimentos (9 novos) e novos campos `licenciamento` e `ano_baixa`.
+- Quadro do ponto do empreendimento de impacto: Licenciamento, Ano do PLU, Ano da baixa e Observação.
+- Novas categorias de enquadramento: "Licenciamento ambiental", "Quase impacto" e "Edificação de uso misto com mais de 20.000 m²".
+- Introdução: anos de PLU e tipos de licenciamento calculados da base.
+- Gráficos de faixa: ícone "?" com a explicação de cada gráfico e títulos dos eixos X e Y.
+- Títulos dos eixos X e Y em todos os gráficos (grupos, regional, bairro, uso e enquadramento); na comparação entre grupos, o título acompanha a métrica escolhida.
+
 ## 2.0.8 — novembro/2026
 - Cartões superiores: edificações médias separadas. O cartão "Edificações comuns" passa a contar só as comuns que não são médias; os cartões de unidades residenciais, vagas, área construída e população estimada mostram comuns (exceto médias), médias e impacto.
 - Tabela comparativa com coluna **Total** à direita, usando os três grupos exclusivos (comuns exceto médias, médias, impacto), também no relatório PDF.

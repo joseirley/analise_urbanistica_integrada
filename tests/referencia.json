@@ -11,14 +11,14 @@
      "pop": 101920.0
     },
     "impacto": {
-     "n": 29,
-     "und": 4220.0,
-     "vagas": 15084.0,
-     "area": 1214411.18,
+     "n": 38,
+     "und": 6971.0,
+     "vagas": 19618.0,
+     "area": 1449884.08,
      "pop": 10547.0
     },
     "medias": 177,
-    "hash_uids": "bc9e9ff17bd01c129fd096787dc996e3"
+    "hash_uids": "a37f8c3d59b246e4b914fab3018a1e07"
    }
   },
   "S02_regional_centro_sul": {
@@ -36,14 +36,14 @@
      "pop": 22869.0
     },
     "impacto": {
-     "n": 10,
-     "und": 640.0,
-     "vagas": 3569.0,
-     "area": 461146.98,
+     "n": 12,
+     "und": 960.0,
+     "vagas": 4499.0,
+     "area": 519819.97,
      "pop": 1343.0
     },
     "medias": 72,
-    "hash_uids": "f91bffd009fdd3d7da90b10f142d4cc7"
+    "hash_uids": "9afcd111ec74e3c4efe593e5b5877413"
    }
   },
   "S03_centro_sul_e_residencial": {
@@ -64,14 +64,14 @@
      "pop": 11774.0
     },
     "impacto": {
-     "n": 0,
-     "und": 0,
-     "vagas": 0,
-     "area": 0,
+     "n": 1,
+     "und": 144.0,
+     "vagas": 304.0,
+     "area": 20093.39,
      "pop": 0
     },
     "medias": 30,
-    "hash_uids": "b5ebff5a5f364b440a9162bf46113e16"
+    "hash_uids": "e874ed09e2a8f56b92b10e6d94678345"
    }
   },
   "S04_pampulha_ou_oeste": {
@@ -90,14 +90,14 @@
      "pop": 33584.0
     },
     "impacto": {
-     "n": 12,
-     "und": 1760.0,
-     "vagas": 7548.0,
-     "area": 463791.05,
+     "n": 19,
+     "und": 4191.0,
+     "vagas": 11152.0,
+     "area": 640590.96,
      "pop": 4465.0
     },
     "medias": 49,
-    "hash_uids": "1e696b7578e1f7563394d2c4e9a2a4b7"
+    "hash_uids": "88008d9910b23c8f57b28defb3e61455"
    }
   },
   "S05_bairro_savassi": {
@@ -138,14 +138,14 @@
      "pop": 45399.0
     },
     "impacto": {
-     "n": 29,
-     "und": 4220.0,
-     "vagas": 15084.0,
-     "area": 1214411.18,
+     "n": 38,
+     "und": 6971.0,
+     "vagas": 19618.0,
+     "area": 1449884.08,
      "pop": 10547.0
     },
     "medias": 177,
-    "hash_uids": "7e20fdc330d3ada85fddad5de73ea146"
+    "hash_uids": "88c20c30c82db06489c647029664b4a3"
    }
   },
   "S07_medias_nordeste": {
@@ -192,14 +192,14 @@
      "pop": 34566.0
     },
     "impacto": {
-     "n": 6,
-     "und": 863.0,
-     "vagas": 1943.0,
-     "area": 168747.69,
+     "n": 11,
+     "und": 1962.0,
+     "vagas": 4256.0,
+     "area": 299401.67,
      "pop": 1859.0
     },
     "medias": 87,
-    "hash_uids": "33452e684455141907538c1a2b476f1b"
+    "hash_uids": "e11487c93dfaaf2e9dbae73d190ea7d3"
    }
   },
   "S09_area_min_20000": {
@@ -220,14 +220,14 @@
      "pop": 663.0
     },
     "impacto": {
-     "n": 26,
-     "und": 3852.0,
-     "vagas": 13737.0,
-     "area": 1178103.94,
+     "n": 34,
+     "und": 6340.0,
+     "vagas": 17862.0,
+     "area": 1393602.94,
      "pop": 9594.0
     },
     "medias": 1,
-    "hash_uids": "f9f62d58db07faa815de4181c96fe492"
+    "hash_uids": "ccdfb1f2c8fc3a06ac831158c3b479cd"
    }
   },
   "S10_pop_max_500": {
@@ -368,14 +368,14 @@
      "pop": 43248.0
     },
     "impacto": {
-     "n": 3,
-     "und": 368.0,
-     "vagas": 1347.0,
-     "area": 36307.24,
+     "n": 4,
+     "und": 631.0,
+     "vagas": 1756.0,
+     "area": 56281.14,
      "pop": 953.0
     },
     "medias": 167,
-    "hash_uids": "3b8d6cac3042337eed63b53047292608"
+    "hash_uids": "6f2839ef6ad4c8a696b22ae98e618c58"
    }
   },
   "S16_grupo_medias": {
@@ -587,10 +587,10 @@
     "NORTE": 2
    },
    "impacto": {
+    "PAMPULHA": 12,
     "BARREIRO": 1,
-    "CENTRO-SUL": 10,
-    "PAMPULHA": 7,
-    "OESTE": 5,
+    "CENTRO-SUL": 12,
+    "OESTE": 7,
     "NORDESTE": 3,
     "VENDA NOVA": 1,
     "NOROESTE": 1,
@@ -621,9 +621,11 @@
     "NORTE": 2
    },
    "impacto": {
-    "PAMPULHA": 2,
+    "PAMPULHA": 5,
     "NORDESTE": 1,
-    "NOROESTE": 1
+    "NOROESTE": 1,
+    "CENTRO-SUL": 1,
+    "OESTE": 2
    }
   }
  },

@@ -50,6 +50,9 @@ CATS = [  # (palavras-chave, categoria) — ordem de teste
     (['HIPERMERCADO'], 'Hipermercado'),
     (['CASA DE SHOW'], 'Casa de shows e espetáculos'),
     (['INSTALACOES DE ESPORTE'], 'Gestão de instalações de esportes'),
+    (['USO MISTO', '20.000'], 'Edificação de uso misto com mais de 20.000 m²'),
+    (['AMBIENTAL'], 'Licenciamento ambiental'),
+    (['QUASE IMPACTO'], 'Quase impacto'),
 ]
 
 

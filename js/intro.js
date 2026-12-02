@@ -69,6 +69,11 @@
         const a0 = Math.min(...anos), a1 = Math.max(...anos);
         set('.js-plu-anos', a0 === a1 ? String(a0) : `${a0} a ${a1}`);
       }
+      // Tipos de licenciamento (campo "licenciamento"), em ordem decrescente
+      const lic = {};
+      dados.impacto.forEach(r => { const k = r.extras.licenciamento || 'Não informado'; lic[k] = (lic[k] || 0) + 1; });
+      set('.js-lic-resumo', Object.entries(lic).sort((a, b) => b[1] - a[1])
+        .map(([k, n]) => `${k.toLowerCase()} (${n})`).join(', '));
 
       const enq = Object.entries(dados.qualidade.enquadramentoMapa).sort((a, b) => b[1] - a[1]);
       document.getElementById('introEnq').innerHTML =

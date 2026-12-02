@@ -193,7 +193,8 @@ with sync_playwright() as p:
     pg.mouse.click(pos['x'], pos['y'])
     pg.wait_for_timeout(400)
     txt = pg.inner_text('.leaflet-popup-content') if pg.query_selector('.leaflet-popup-content') else ''
-    campos = ['Empreendimento de impacto', 'Regional', 'Bairro', 'Unidades residenciais', 'Vagas', 'Área construída', 'População estimada', 'Uso', 'Enquadramento', 'Não informado', 'Serra', '581', '119.605,30']
+    campos = ['Empreendimento de impacto', 'Regional', 'Bairro', 'Unidades residenciais', 'Vagas', 'Área construída', 'População estimada', 'Uso', 'Enquadramento', 'Não informado', 'Serra', '581', '119.605,30',
+              'Licenciamento', 'Urbanístico', 'Ano do PLU', 'Ano da baixa', 'Observação']
     reg(all(c in txt for c in campos), '19 Quadro do ponto (impacto) com todos os campos, "Não informado" e formatação pt-BR')
     pg.click('.pp-btn')
     esperar()
@@ -281,7 +282,8 @@ with sync_playwright() as p:
     pg.click('#chkContexto')
     pg.wait_for_timeout(300)
     nctx = pg.evaluate('window.painel.mapa.lyrContexto.getLayers().length')
-    reg(nctx == 3374 - 181 - 0 and estado()['val'] == 0, f'32 Destaque: {nctx} registros fora do filtro exibidos em cinza')
+    tot_reg = e0['comum']['n'] + e0['impacto']['n']
+    reg(nctx == tot_reg - estado()['comuns'] - estado()['impacto'] and estado()['val'] == 0, f'32 Destaque: {nctx} registros fora do filtro exibidos em cinza')
     pg.click('#chkContexto')
     limpar()
 
@@ -342,6 +344,31 @@ with sync_playwright() as p:
     kc3 = pg.evaluate('''() => Object.fromEntries(['und','vagas','area','pop'].map(v => [v, ['c','m','i'].map(g => Number(document.getElementById(`k_${v}_${g}`).textContent.replace(/\\./g,'').replace(',','.')))]))''')
     ok = all(abs(kc3[v][0] + kc3[v][1] - e1['comum'][v]) < 1 and abs(kc3[v][2] - e1['impacto'][v]) < 1 for v in kc3)
     reg(ok and int(pg.inner_text('#kN_medias').replace('.', '')) == e1['medias'], f"33e Cartões com comuns, médias e impacto separados = referência {kc3['und']}")
+
+    # 33f. Quadro de um empreendimento novo (licenciamento ambiental, com ano da baixa e observação)
+    pos = pg.evaluate('''() => { const P = window.painel, m = P.mapa.map; const r = P.dados.impacto.find(x => x.uid === 'I:32');
+        m.setView([r.lat, r.lng], 18, {animate: false}); const pt = m.latLngToContainerPoint([r.lat, r.lng]);
+        const b = m.getContainer().getBoundingClientRect(); return {x: b.left + pt.x, y: b.top + pt.y}; }''')
+    pg.wait_for_timeout(400); pg.mouse.click(pos['x'], pos['y']); pg.wait_for_timeout(400)
+    t32 = pg.inner_text('.leaflet-popup-content') if pg.query_selector('.leaflet-popup-content') else ''
+    reg(all(c in t32 for c in ['PALM SPRINGS', 'Licenciamento', 'Ambiental', 'Ano da baixa', '2026', 'Observação:', 'Baixa parcial até 01/12/2026.']),
+        '33f Quadro do empreendimento novo: Licenciamento, Ano da baixa e Observação')
+    pg.keyboard.press('Escape'); limpar()
+
+    # 33g. Gráficos de faixa: ícone "?" com explicação e títulos dos eixos X e Y
+    info = pg.evaluate('''() => ['und','vagas','area','pop'].map(v => { const ch = window.painel.graficos.charts['faixa_' + v];
+        const aj = document.querySelector(`[data-chart="faixa_${v}"] .ch-ajuda-txt`);
+        return { ajuda: aj ? aj.textContent.length : 0, x: ch.options.scales.x.title.text, y: ch.options.scales.y.title.text }; })''')
+    reg(all(i['ajuda'] > 150 and i['x'].startswith('Faixa de') and '(soma)' in i['y'] or 'soma' in i['y'] for i in info) and all(i['ajuda'] > 150 for i in info),
+        f"33g Gráficos de faixa com ajuda (?) e eixos: {[ (i['x'], i['y']) for i in info][:2]}")
+    todos = pg.evaluate('''() => Object.entries(window.painel.graficos.charts).map(([id, ch]) => [id, ch.options.scales.x.title.text || '', ch.options.scales.y.title.text || ''])''')
+    reg(len(todos) == 9 and all(x and y for _, x, y in todos), f"33i Todos os 9 gráficos com títulos nos eixos X e Y: {[(i, x, y) for i, x, y in todos if i in ('regional', 'enq', 'grupo')]}")
+    pg.select_option('#metGrupo', 'area'); pg.wait_for_timeout(400)
+    tg = pg.evaluate("window.painel.graficos.charts.grupo.options.scales.y.title.text")
+    pg.select_option('#metGrupo', 'n'); pg.wait_for_timeout(300)
+    reg(tg == 'Área construída (m², soma)', f'33j Título do eixo da comparação entre grupos acompanha a métrica ({tg})')
+    pg.hover('[data-chart="faixa_und"] .ch-ajuda'); pg.wait_for_timeout(200)
+    reg(pg.is_visible('[data-chart="faixa_und"] .ch-ajuda-txt'), '33h Explicação aparece ao passar o mouse no "?"')
 
     # 34. Distribuições: soma do próprio dado, 3 séries, conferida com a referência Python (sem filtro)
     exp = REF['S01_sem_filtro']['esperado']

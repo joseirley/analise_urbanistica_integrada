@@ -91,7 +91,8 @@
         Object.entries(m.extras).forEach(([k, campo]) => {
           let v = p[campo] !== undefined ? p[campo] : null;
           if (k === 'situacao') v = N.resumoSituacao(v);
-          if (k === 'ano' && v !== null) v = Math.round(Number(v));
+          if ((k === 'ano' || k === 'anoBaixa') && v !== null) v = Number.isFinite(Number(v)) ? Math.round(Number(v)) : null;
+          if ((k === 'licenciamento' || k === 'observacao') && v !== null) v = N.limpo(v) || null;
           r.extras[k] = v;
         });
 
