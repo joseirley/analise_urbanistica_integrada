@@ -119,7 +119,7 @@
         id: 'rotulos_' + d.id,
         afterDatasetsDraw(c) {
           const ctx = c.ctx;
-          ctx.save(); ctx.font = '600 10px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+          ctx.save(); ctx.font = `600 ${10 * (c.$escalaFonte || 1)}px Segoe UI, sans-serif`; ctx.textAlign = 'center';
           c.data.datasets.forEach((ds, di) => {
             const meta = c.getDatasetMeta(di);
             if (meta.hidden) return;

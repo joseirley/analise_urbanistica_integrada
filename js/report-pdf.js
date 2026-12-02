@@ -92,9 +92,27 @@
     const box = ch.canvas.parentNode;
     const css = box.style.cssText;
     const alturaAtual = box.clientHeight;
-    const alt = id === 'bairro' ? Math.max(alturaAtual, 380) : (id === 'regional' || id === 'enq') ? 400 : 340;
-    box.style.width = '820px'; box.style.height = alt + 'px';
-    ch.resize();
+    const alt = id === 'bairro' ? Math.max(alturaAtual, 380) : id === 'enq' ? 500 : id === 'regional' ? 400 : 340;
+    box.style.width = '820px'; box.style.height = Math.round(alt * 1.12) + 'px';
+    // Fontes ampliadas só na imagem do relatório: no papel o gráfico é reduzido, e os títulos dos eixos,
+    // valores e legendas precisam continuar legíveis. Tudo volta ao original logo em seguida.
+    // (o Chart.js recria os objetos de escala a cada update, por isso a restauração é feita pelo caminho)
+    const K = 1.45, trocas = [];
+    const em = cam => cam.reduce((o, k) => (o ? o[k] : undefined), ch.config.options);
+    const trocar = (cam, chave, novo) => { const o = em(cam); if (!o) return; trocas.push([cam, chave, o[chave]]); o[chave] = novo; };
+    const ampliar = (cam, padrao) => {
+      const o = em(cam); if (!o) return;
+      const font = o.font && typeof o.font === 'object' ? o.font : {};
+      trocar(cam, 'font', { ...font, size: (font.size || padrao) * K });
+    };
+    Object.entries(ch.config.options.scales || {}).forEach(([k, sc]) => {
+      ampliar(['scales', k, 'ticks'], 11);
+      if (sc.title && sc.title.display) ampliar(['scales', k, 'title'], 10.5);
+    });
+    const leg = ['plugins', 'legend', 'labels'];
+    ampliar(leg, 10); trocar(leg, 'boxWidth', 14); trocar(leg, 'boxHeight', 14);
+    ch.$escalaFonte = K;
+    ch.resize(); ch.update('none');
     await new Promise(r => requestAnimationFrame(() => r()));
     const src = ch.canvas;
     const c = document.createElement('canvas');
@@ -103,8 +121,10 @@
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
     ctx.drawImage(src, 0, 0);
     const out = { url: c.toDataURL('image/png'), w: src.clientWidth, h: src.clientHeight };
+    trocas.reverse().forEach(([cam, k, v]) => { const o = em(cam); if (!o) return; if (v === undefined) delete o[k]; else o[k] = v; });
+    delete ch.$escalaFonte;
     box.style.cssText = css;
-    ch.resize();
+    ch.resize(); ch.update('none');
     return out;
   }
 
@@ -432,7 +452,9 @@
       D.espaco(hImg + 60);
       const sel = s[id]; // o id de cada gráfico é a própria dimensão no estado global
       D.subtitulo(TITULO_GRAFICO[id]);
-      const exp = id === 'grupo' ? EXPLICA_GRAFICO.grupo(metNome[graficos.metGrupo]) : id === 'bairro' ? EXPLICA_GRAFICO.bairro(ordNome[graficos.ordBairro]) : EXPLICA_GRAFICO[id]();
+      // Mesma explicação do "?" do gráfico na tela, quando houver
+      const ajuda = document.querySelector(`[data-chart="${id}"] .ch-ajuda-txt`);
+      const exp = ajuda && ajuda.textContent.trim() ? ajuda.textContent.trim() : id === 'grupo' ? EXPLICA_GRAFICO.grupo(metNome[graficos.metGrupo]) : id === 'bairro' ? EXPLICA_GRAFICO.bairro(ordNome[graficos.ordBairro]) : EXPLICA_GRAFICO[id]();
       D.texto(exp + (sel && sel.size ? ` Seleção ativa neste gráfico: ${sel.size} categoria(s).` : ''), { tam: 8.6, cor: COR.mut });
       await D.imagem(im.url, im.w, im.h, { largura, x: D.M + (D.larg() - largura) / 2 });
     }

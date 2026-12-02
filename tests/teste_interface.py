@@ -407,6 +407,13 @@ with sync_playwright() as p:
         faltam = [i for i in itens if i not in txt]
         num = f"{exp['comum']['area']:,.2f}".replace(',', 'X').replace('.', ',').replace('X', '.')
         reg(not faltam and num in txt and ' 600 ' in txt, '39 Conteúdo do PDF: seções, empreendimento, referência e valores iguais à tela' + (f' (faltam: {faltam})' if faltam else ''))
+    if shutil.which('pdftotext'):
+        plano = ' '.join(txt.split())
+        faltam = [v for v in ('unidades residenciais', 'vagas', 'área construída', 'população estimada') if f'Cada barra soma a{"s" if v != "população estimada" and v != "área construída" else ""} {v}' not in plano]
+        reg(not faltam, '39d PDF traz a explicação do "?" de cada gráfico de faixa' + (f' (faltam: {faltam})' if faltam else ''))
+    fontes = pg.evaluate('''() => { const c = window.painel.graficos.charts.faixa_vagas.config.options;
+        return [c.scales.x.title.font.size, c.plugins.legend.labels.font.size, window.painel.graficos.charts.faixa_vagas.$escalaFonte === undefined]; }''')
+    reg(fontes == [10.5, 10, True], f'39e Gráficos da tela voltam às fontes originais após o PDF ({fontes})')
     def orfaos(info):
         pos = info.get('posicionamento') or []
         ruins = []

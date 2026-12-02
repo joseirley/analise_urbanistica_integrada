@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 2.0.13 — dezembro/2026
+- Relatório PDF: os gráficos saem com os títulos dos eixos X e Y, como na tela, com letras ampliadas para leitura no papel (eixos, valores e legenda). Depois do relatório, os gráficos da tela voltam ao tamanho normal.
+- Relatório PDF: os gráficos de faixa trazem a mesma explicação do "?" da tela.
+- Gráfico de enquadramento mais alto no PDF, para os nomes longos não se sobreporem.
+- Testes de interface: 70 testes (explicação do "?" no PDF e retorno das fontes dos gráficos da tela).
+
 ## 2.0.12 — dezembro/2026
 - Relatório PDF: títulos e subtítulos de seção não ficam mais sozinhos no fim da página. Se o título não couber junto com o início do conteúdo (ao menos duas linhas de texto, a tabela, o mapa ou o gráfico), os dois passam juntos para a página seguinte. Tabelas que cabem numa página não são mais partidas.
 - Testes de interface: verificação automática de títulos isolados no PDF em quatro situações do painel (68 testes).
