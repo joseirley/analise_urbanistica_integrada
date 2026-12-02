@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 2.0.15 — dezembro/2026
+- Indicativo **Mais conteúdo abaixo** nas áreas com rolagem (introdução, barra lateral, conteúdo do painel e quadro ao lado do mapa). Aparece enquanto houver conteúdo abaixo, some ao chegar ao fim e, ao clicar, rola a área para baixo.
+- Testes de interface: 74 testes.
+
 ## 2.0.14 — dezembro/2026
 - Mapa: botão **Enquadrar os dados filtrados**, abaixo do zoom (+/−). Depois de mover ou aproximar o mapa, ele volta à extensão dos dados filtrados: empreendimento selecionado e comuns do bairro, bairro(s), regional(is) ou, com outros filtros, os registros filtrados. Sem filtro, volta à visão de toda a cidade.
 - Testes de interface: 73 testes.

@@ -416,3 +416,17 @@ body.filtro-ativo .filtros-topo .btn-limpar { box-shadow: 0 0 0 3px #bfdbfe; }
 .ch-ajuda-txt::before { content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top: 0; border-bottom-color: #0f172a; }
 .ch-ajuda:hover .ch-ajuda-txt, .ch-ajuda:focus .ch-ajuda-txt { display: block; }
 .ch-h > span:first-child:has(+ .ch-ajuda) { margin-right: 0; }
+
+/* Indicativo de mais conteúdo abaixo nas áreas com rolagem */
+.mais-abaixo { position: fixed; z-index: 2600; transform: translate(-50%, -100%); display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px 5px 14px; border: 0; border-radius: 999px; background: rgba(15, 45, 89, .88); color: #fff; font: 600 12px/1.2 inherit;
+  font-family: inherit; box-shadow: 0 4px 14px rgba(15, 23, 42, .25); cursor: pointer; opacity: .92; transition: opacity .2s, background .2s; }
+.mais-abaixo:hover, .mais-abaixo:focus-visible { opacity: 1; background: #1d4ed8; outline: none; }
+.mais-abaixo[hidden] { display: none; }
+.mais-abaixo svg { animation: mais-abaixo-pulo 1.6s ease-in-out infinite; }
+.mais-abaixo.compacto { padding: 5px 10px; font-size: 11px; }
+@keyframes mais-abaixo-pulo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .mais-abaixo svg { animation: none; } }
+@media print { .mais-abaixo { display: none !important; } }
+.mais-abaixo .ma-curto, .mais-abaixo.compacto .ma-longo { display: none; }
+.mais-abaixo.compacto .ma-curto { display: inline; }

@@ -407,6 +407,15 @@ with sync_playwright() as p:
     reg(dentro and abs(v2[0] - vr[0]) < 1e-6 and v2[2] == vr[2], f'36d Regional Norte: volta à extensão da regional (zoom {v2[2]})')
     limpar()
 
+    # 36e. Indicativo "Mais conteúdo abaixo": aparece nas áreas com rolagem e some ao chegar ao fim
+    ind = "(() => [...document.querySelectorAll('.mais-abaixo')].filter(b => !b.hidden).length)()"
+    pg.evaluate("for (const s of ['.sidebar', '.conteudo', '.analises']) document.querySelector(s).scrollTop = 0"); pg.wait_for_timeout(500)
+    n0 = pg.evaluate(ind)
+    pg.evaluate("for (const s of ['.sidebar', '.conteudo', '.analises']) { const a = document.querySelector(s); a.scrollTop = a.scrollHeight; }"); pg.wait_for_timeout(500)
+    n1 = pg.evaluate(ind)
+    pg.evaluate("for (const s of ['.sidebar', '.conteudo', '.analises']) document.querySelector(s).scrollTop = 0"); pg.wait_for_timeout(500)
+    reg(n0 >= 2 and n1 == 0, f'36e Indicativo de mais conteúdo abaixo: {n0} no topo, {n1} no fim das áreas')
+
     # 37. Relatório PDF com os dados em tela (empreendimento selecionado + densidade)
     import shutil, subprocess, tempfile
     reg('novembro/2026' in pg.inner_text('.app-header'), '37 Informativo "Dados de novembro/2026" no cabeçalho')
