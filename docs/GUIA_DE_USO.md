@@ -32,7 +32,7 @@ O endereço do painel abre numa **página de introdução**, que explica o objet
 
 - **Filtros ativos**: etiquetas de tudo o que está filtrado. Clique no **×** para remover uma etiqueta.
 - **Indicadores**: quantidades e totais separados em edificações comuns exceto médias (azul), edificações médias (laranja) e empreendimentos de impacto (vermelho).
-- **Mapa**: clique num ponto para ver regional, bairro, unidades, vagas, área, população, uso e enquadramento. Quando há vários registros no mesmo local, use as setas ‹ ›. Nos empreendimentos de impacto, o botão **Comparar com edificações do bairro** seleciona o empreendimento. O seletor **Street/Satellite** fica no canto superior direito.
+- **Mapa**: clique num ponto para ver regional, bairro, unidades, vagas, área, população, uso e enquadramento. Quando há vários registros no mesmo local, use as setas ‹ ›. Nos empreendimentos de impacto, o botão **Comparar com edificações do bairro** seleciona o empreendimento. O seletor **Street/Satellite** fica no canto superior direito. Abaixo dos botões de zoom (+/−), o botão **Enquadrar os dados filtrados** devolve o mapa à extensão dos dados filtrados depois de você mover ou aproximar o mapa (sem filtro, volta à visão de toda a cidade).
 
 ## Comparativos (à direita do mapa)
 

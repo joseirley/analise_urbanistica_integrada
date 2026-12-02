@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 2.0.14 — dezembro/2026
+- Mapa: botão **Enquadrar os dados filtrados**, abaixo do zoom (+/−). Depois de mover ou aproximar o mapa, ele volta à extensão dos dados filtrados: empreendimento selecionado e comuns do bairro, bairro(s), regional(is) ou, com outros filtros, os registros filtrados. Sem filtro, volta à visão de toda a cidade.
+- Testes de interface: 73 testes.
+
 ## 2.0.13 — dezembro/2026
 - Relatório PDF: os gráficos saem com os títulos dos eixos X e Y, como na tela, com letras ampliadas para leitura no papel (eixos, valores e legenda). Depois do relatório, os gráficos da tela voltam ao tamanho normal.
 - Relatório PDF: os gráficos de faixa trazem a mesma explicação do "?" da tela.

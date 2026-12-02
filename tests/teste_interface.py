@@ -385,6 +385,28 @@ with sync_playwright() as p:
     reg('Camadas' in ordem[0] and ordem[1] == 'LIMPAR' and 'Filtro especial' in ordem[2], f'35 Ordem da barra lateral: {ordem[:3]}')
     reg(pg.query_selector('#seloConsistencia') is None and pg.query_selector('.app-header .btn-limpar') is None, '36 Cabeçalho sem consistência/qualidade/limpar')
 
+    # 36b. Botão "Enquadrar os dados filtrados": após mover o mapa, volta à extensão dos dados filtrados
+    centro = "(() => { const m = window.painel.mapa.map, c = m.getCenter(); return [c.lat, c.lng, m.getZoom()]; })()"
+    def enquadrar():
+        pg.wait_for_timeout(700)
+        pg.click('#btnEnquadrar'); pg.wait_for_timeout(900)
+        return pg.evaluate(centro)
+    reg(pg.query_selector('#btnEnquadrar') is not None, '36b Botão "Enquadrar os dados filtrados" no mapa')
+    v0 = enquadrar()   # sem filtro: visão da cidade
+    pg.evaluate('void window.painel.mapa.map.setView([-19.80, -43.85], 17, { animate: false })'); pg.wait_for_timeout(300)
+    v1 = enquadrar()
+    reg(abs(v1[0] - v0[0]) < 1e-6 and abs(v1[1] - v0[1]) < 1e-6 and v1[2] == v0[2], f'36c Sem filtro: volta à visão da cidade (zoom {v1[2]})')
+    na_lista('ddRegional', '#lstRegional input[value="NORTE"]')
+    pg.wait_for_timeout(900)
+    vr = pg.evaluate(centro)
+    pg.evaluate('void window.painel.mapa.map.setView([-19.98, -43.95], 17, { animate: false })'); pg.wait_for_timeout(300)
+    v2 = enquadrar()
+    dentro = pg.evaluate('''() => { const m = window.painel.mapa.map, b = m.getBounds(); let ok = true;
+        window.painel.mapa.lyrRegional.eachLayer(l => { if (l.feature.properties.nome_regional === 'NORTE' && !b.contains(l.getBounds())) ok = false; });
+        return ok; }''')
+    reg(dentro and abs(v2[0] - vr[0]) < 1e-6 and v2[2] == vr[2], f'36d Regional Norte: volta à extensão da regional (zoom {v2[2]})')
+    limpar()
+
     # 37. Relatório PDF com os dados em tela (empreendimento selecionado + densidade)
     import shutil, subprocess, tempfile
     reg('novembro/2026' in pg.inner_text('.app-header'), '37 Informativo "Dados de novembro/2026" no cabeçalho')

@@ -165,6 +165,8 @@ button, input, select { font: inherit; color: inherit; }
 .kde-grad { height: 10px; border-radius: 3px; margin: 4px 0 2px; background: linear-gradient(90deg, rgb(49 130 189 / .5), #06b6d4, #10b981, #f59e0b, #dc2626); }
 .kde-esc { display: flex; justify-content: space-between; }
 #kdeInfo { color: var(--mut); display: block; margin-top: 2px; max-width: 220px; }
+.ctl-enquadrar a { display: flex !important; align-items: center; justify-content: center; color: #0f2d59; }
+.ctl-enquadrar a:hover { background: #eef2ff; color: #1d4ed8; }
 .basemap-switch { display: flex; background: #fff; overflow: hidden; }
 .basemap-switch button { border: 0; background: #fff; padding: 6px 10px; cursor: pointer; font-size: 12px; font-weight: 600; color: #334155; }
 .basemap-switch button + button { border-left: 1px solid #e2e8f0; }

@@ -49,7 +49,9 @@
       this.contagem = { comuns: 0, impacto: 0 };
       this.onRegional = null;
       this.onCompararEmpreendimento = null;
+      this.onEnquadrar = null;   // definido pelo app: enquadra o mapa nos dados filtrados
       this._popupDelegacao();
+      this._botaoEnquadrar();
     }
 
     // ---------- Mapa de fundo ----------
@@ -78,6 +80,23 @@
             if (b) self.setFundo(b.dataset.fundo);
           });
           self._ctlFundo = d;
+          return d;
+        }
+      });
+      new Ctl().addTo(this.map);
+    }
+
+    /** Botão abaixo do zoom (+/−): volta o mapa à extensão dos dados filtrados. */
+    _botaoEnquadrar() {
+      const self = this;
+      const Ctl = L.Control.extend({
+        options: { position: 'topleft' },
+        onAdd() {
+          const d = L.DomUtil.create('div', 'leaflet-bar ctl-enquadrar');
+          d.innerHTML = '<a href="#" role="button" id="btnEnquadrar" title="Enquadrar os dados filtrados" aria-label="Enquadrar os dados filtrados">' +
+            '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg></a>';
+          L.DomEvent.disableClickPropagation(d);
+          d.querySelector('a').addEventListener('click', e => { e.preventDefault(); if (self.onEnquadrar) self.onEnquadrar(); else self.visaoInicial(); });
           return d;
         }
       });
@@ -308,8 +327,9 @@
         });
         if (b) { this._fit(b, { padding: [24, 24], maxZoom: 15 }); return; }
       }
-      if (registros && registros.length) {
-        const b = L.latLngBounds(registros.map(r => [r.lat, r.lng]));
+      const pts = (registros || []).filter(r => Number.isFinite(r.lat) && Number.isFinite(r.lng));
+      if (pts.length) {
+        const b = L.latLngBounds(pts.map(r => [r.lat, r.lng]));
         this._fit(b, { padding: [40, 40], maxZoom: 16 });
       }
     }

@@ -146,6 +146,19 @@
       }
     }
 
+    // Botão "Enquadrar os dados filtrados": mesma regra do enquadramento automático; com outros filtros
+    // (uso, faixas, gráficos...) enquadra os registros filtrados; sem filtro, volta à visão de toda a cidade.
+    mapa.onEnquadrar = () => {
+      const s = state.get(), f = filtradoAtual;
+      if (!f) return mapa.visaoInicial();
+      const regs = f.comuns.concat(f.impacto);
+      if (f.emp) mapa.ajustar([f.emp, ...f.comuns]);
+      else if (s.bairro.size) mapa.ajustar(regs);
+      else if (s.regional.size) mapa.ajustar(null, s.regional);
+      else if (regs.length && regs.length < dados.comuns.length + dados.impacto.length) mapa.ajustar(regs);
+      else mapa.visaoInicial();
+    };
+
     state.subscribe(atualizar);
     atualizar(new Set(['inicio']));
     carregando.hidden = true;
