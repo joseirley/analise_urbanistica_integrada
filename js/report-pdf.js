@@ -114,10 +114,28 @@
       this.pdf = pdf; this.f = fontes;
       this.W = 595.28; this.H = 841.89; this.M = 40;
       this.paginas = [];
+      this.pendente = null;   // título aguardando o primeiro bloco de conteúdo ("manter com o próximo")
+      this.log = [];          // posicionamento de títulos e conteúdo (usado na verificação automática)
       this.nova();
     }
     nova() { this.pg = this.pdf.addPage([this.W, this.H]); this.paginas.push(this.pg); this.y = this.H - this.M; }
     espaco(h) { if (this.y - h < this.M + 28) this.nova(); }
+    util() { return this.H - 2 * this.M - 28; }   // altura útil de uma página
+
+    /**
+     * Reserva espaço para um bloco de conteúdo de altura h. Se houver título pendente, ele é desenhado
+     * junto com o bloco: se título + bloco não couberem no resto da página, ambos vão para a próxima.
+     * Assim nenhum título fica sozinho no fim de uma página.
+     */
+    reservar(h) {
+      if (this.pendente) {
+        const p = this.pendente; this.pendente = null;
+        if (this.y - (p.h + h) < this.M + 28) this.nova();
+        p.desenhar();
+      }
+      this.espaco(h);
+      this.log.push({ pag: this.paginas.length, tipo: 'conteudo' });
+    }
     larg() { return this.W - 2 * this.M; }
 
     quebrar(texto, fonte, tam, max) {
@@ -137,35 +155,60 @@
       const f = negrito ? this.f.b : this.f.r;
       const ls = this.quebrar(t, f, tam, max);
       this.y -= antes;
+      // título pendente: exige ao menos duas linhas do parágrafo na mesma página
+      if (this.pendente && ls.length) this.reservar(Math.min(ls.length, 2) * tam * entre);
       ls.forEach(l => {
-        this.espaco(tam * entre);
+        this.reservar(tam * entre);
         this.y -= tam * entre;
         this.pg.drawText(l, { x, y: this.y + 2, size: tam, font: f, color: cor });
       });
     }
 
+    /** Título de seção: só é desenhado junto com o primeiro bloco de conteúdo que o segue. */
     titulo(t) {
-      this.espaco(40);
-      this.y -= 14;
-      this.pg.drawText(seguro(t), { x: this.M, y: this.y - 12, size: 13, font: this.f.b, color: COR.pri });
-      this.y -= 18;
-      this.pg.drawRectangle({ x: this.M, y: this.y, width: this.larg(), height: 1.2, color: COR.pri });
-      this.y -= 6;
+      this.descarregar();
+      this.pendente = { h: 38, desenhar: () => {
+        this.y -= 14;
+        this.pg.drawText(seguro(t), { x: this.M, y: this.y - 12, size: 13, font: this.f.b, color: COR.pri });
+        this.y -= 18;
+        this.pg.drawRectangle({ x: this.M, y: this.y, width: this.larg(), height: 1.2, color: COR.pri });
+        this.y -= 6;
+        this.log.push({ pag: this.paginas.length, tipo: 'titulo', texto: t });
+      } };
     }
 
+    /** Subtítulo: mesma regra do título (fica sempre na página do conteúdo que o segue). */
     subtitulo(t) {
-      this.espaco(26);
-      this.y -= 8;
-      this.texto(t, { tam: 10.5, negrito: true, cor: COR.pri });
-      this.y -= 2;
+      this.descarregar();
+      const ls = this.quebrar(t, this.f.b, 10.5, this.larg());
+      this.pendente = { h: 10 + ls.length * 10.5 * 1.35, desenhar: () => {
+        this.y -= 8;
+        ls.forEach(l => {
+          this.y -= 10.5 * 1.35;
+          this.pg.drawText(l, { x: this.M, y: this.y + 2, size: 10.5, font: this.f.b, color: COR.pri });
+        });
+        this.y -= 2;
+        this.log.push({ pag: this.paginas.length, tipo: 'titulo', texto: t });
+      } };
+    }
+
+    /** Desenha um título pendente sem conteúdo (só ocorre se uma seção terminar vazia). */
+    descarregar() {
+      if (!this.pendente) return;
+      const p = this.pendente; this.pendente = null;
+      this.espaco(p.h); p.desenhar();
     }
 
     /** linhas: [[c1, c2, ...]]; cores: cor por coluna (opcional) */
     tabela(cab, linhas, larguras, { coresCol = [], destaqueLinha = null, tam = 8.8 } = {}) {
       const L = larguras.map(p => p * this.larg());
       const h = tam + 7;
+      // Tabela que cabe numa página é mantida inteira (não começa no fim de uma página e continua na outra)
+      const total = h * (linhas.length + 1) + 4;
+      let primeira = true;
       const desenharCab = () => {
-        this.espaco(h * 2);
+        if (primeira && total <= this.util()) this.reservar(total); else this.reservar(h * 2);
+        primeira = false;
         this.pg.drawRectangle({ x: this.M, y: this.y - h, width: this.larg(), height: h, color: COR.pri });
         let x = this.M;
         cab.forEach((c, i) => {
@@ -202,7 +245,7 @@
     async imagem(url, wCss, hCss, { largura = this.larg(), x = this.M, legenda = null } = {}) {
       const img = url.startsWith('data:image/png') ? await this.pdf.embedPng(url) : await this.pdf.embedJpg(url);
       const h = largura * hCss / wCss;
-      this.espaco(h + (legenda ? 16 : 4));
+      this.reservar(h + (legenda ? 16 : 4));
       this.y -= h;
       this.pg.drawImage(img, { x, y: this.y, width: largura, height: h });
       this.pg.drawRectangle({ x, y: this.y, width: largura, height: h, borderColor: COR.bd, borderWidth: 0.6 });
@@ -211,6 +254,7 @@
     }
 
     rodapes(ref) {
+      this.descarregar();
       const n = this.paginas.length;
       this.paginas.forEach((p, i) => {
         p.drawRectangle({ x: this.M, y: 30, width: this.larg(), height: 0.5, color: COR.bd });
@@ -407,7 +451,7 @@
 
     D.rodapes(ref);
     const bytes = await pdf.save();
-    return { bytes, nome: `relatorio_edificacoes_impacto_${quando.arq}.pdf`, paginas: D.paginas.length };
+    return { bytes, nome: `relatorio_edificacoes_impacto_${quando.arq}.pdf`, paginas: D.paginas.length, posicionamento: D.log };
   }
 
   function baixar(bytes, nome) {

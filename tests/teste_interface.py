@@ -407,6 +407,31 @@ with sync_playwright() as p:
         faltam = [i for i in itens if i not in txt]
         num = f"{exp['comum']['area']:,.2f}".replace(',', 'X').replace('.', ',').replace('X', '.')
         reg(not faltam and num in txt and ' 600 ' in txt, '39 Conteúdo do PDF: seções, empreendimento, referência e valores iguais à tela' + (f' (faltam: {faltam})' if faltam else ''))
+    def orfaos(info):
+        pos = info.get('posicionamento') or []
+        ruins = []
+        for k, e in enumerate(pos):
+            if e['tipo'] != 'titulo': continue
+            prox = pos[k + 1] if k + 1 < len(pos) else None
+            if prox is None or prox['pag'] != e['pag']: ruins.append(f"{e['texto'][:40]} (pág. {e['pag']})")
+        return pos, ruins
+    pos, ruins = orfaos(info)
+    reg(pos and not ruins, f"39b PDF sem título isolado no fim de página ({sum(1 for e in pos if e['tipo'] == 'titulo')} títulos)" + (f': {ruins}' if ruins else ''))
+    limpar()
+
+    # 39c. Outros estados do painel: sem filtro, com médias e em janela estreita — nenhum título isolado
+    cenarios = []
+    for nome, prep in (('sem filtro', None), ('com médias', '#chkMedias'), ('janela estreita', 'estreita')):
+        if prep == 'estreita': pg.set_viewport_size({'width': 1100, 'height': 760}); pg.wait_for_timeout(600)
+        elif prep and pg.query_selector(prep) and not pg.is_checked(prep): pg.click(prep); pg.wait_for_timeout(400)
+        with pg.expect_download(timeout=90000) as dl:
+            pg.click('#btnRelatorio')
+        dl.value.path()
+        inf = pg.evaluate('window.painel.ultimoRelatorio')
+        _, r = orfaos(inf)
+        cenarios.append(f"{nome}: {inf['paginas']} pág." + (f' ÓRFÃOS {r}' if r else ''))
+    pg.set_viewport_size({'width': 1700, 'height': 1000}); pg.wait_for_timeout(400)
+    reg(all('ÓRFÃOS' not in c for c in cenarios), '39c PDF sem título isolado em outros estados — ' + '; '.join(cenarios))
     limpar()
 
     pg.screenshot(path=os.path.join(AQUI, 'captura_final.png'))

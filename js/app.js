@@ -105,7 +105,7 @@
       btnPdf.disabled = true; btnPdf.innerHTML = '⏳ Gerando relatório…';
       try {
         const r = await root.ReportPDF.gerar({ dados, state, mapa, graficos });
-        root.painel.ultimoRelatorio = { nome: r.nome, paginas: r.paginas, bytes: r.bytes.length };
+        root.painel.ultimoRelatorio = { nome: r.nome, paginas: r.paginas, bytes: r.bytes.length, posicionamento: r.posicionamento };
         root.ReportPDF.baixar(r.bytes, r.nome);
       } catch (err) {
         console.error(err);

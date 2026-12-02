@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 2.0.12 — dezembro/2026
+- Relatório PDF: títulos e subtítulos de seção não ficam mais sozinhos no fim da página. Se o título não couber junto com o início do conteúdo (ao menos duas linhas de texto, a tabela, o mapa ou o gráfico), os dois passam juntos para a página seguinte. Tabelas que cabem numa página não são mais partidas.
+- Testes de interface: verificação automática de títulos isolados no PDF em quatro situações do painel (68 testes).
+
 ## 2.0.11 — dezembro/2026
 - Correção: a população estimada é baseada na população média por domicílio do **bairro** (IBGE, Censo 2022), e não do setor censitário. Texto corrigido na introdução, na explicação do gráfico de população, nas notas do relatório PDF e na metodologia.
 
