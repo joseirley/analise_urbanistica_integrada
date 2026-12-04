@@ -1,6 +1,6 @@
 # Resultado dos testes — Painel v2
 
-Executado em 25/11/2026, Chrome headless (1700×1000) e Node 22.
+Executado em 04/12/2026 (versão 2.0.16), Chrome headless (1700×1000) e Node 22.
 
 ## 1. Motor de filtros × referência independente em Python
 
@@ -84,7 +84,7 @@ RESULTADO: 310 verificações OK, 0 falha(s)
 ✔ 11 Médias + Regional Nordeste: KPI 12/3, mapa 12/3, esperado 12/3, consistência 52/52
 ✔ 12 Desativar Médias retorna ao universo normal: KPI 3345/38, mapa 3345/38, esperado 3345/38, consistência 51/51
 ✔ 13 Unidades residenciais 96–300: KPI 87/11, mapa 87/11, esperado 87/11, consistência 51/51
-✔ 14 População ≤ 500 (nulos excluídos): KPI 3326/6, mapa 3326/6, esperado 3326/6, consistência 51/51
+✔ 14 População ≤ 500 (nulos excluídos): KPI 3326/8, mapa 3326/8, esperado 3326/8, consistência 51/51
 ✔ 15 Enquadramento: estacionamento/400 vagas: KPI 3345/15, mapa 3345/15, esperado 3345/15, consistência 51/51
 ✔ 16 Remover etiqueta de enquadramento: KPI 3345/38, mapa 3345/38, esperado 3345/38, consistência 51/51
 ✔ 17 Empreendimento I:13 → edificações do bairro Palmares: KPI 7/1, mapa 7/1, esperado 7/1, consistência 53/53
@@ -97,7 +97,7 @@ RESULTADO: 310 verificações OK, 0 falha(s)
 ✔ 23 Gráfico de grupos → Edificações médias: KPI 177/0, mapa 177/0, esperado 177/0, consistência 51/51
 ✔ 24 Gráfico Uso → Não residencial: KPI 0/15, mapa 0/15, esperado 0/15, consistência 51/51
 ✔ 25 KDE ativado: 3345 edificações, raio 800 m
-✔ 26 Raio alterado → superfície recalculada (3.345 edificações · raio 1.500 m · célula 120 m · 21 ms)
+✔ 26 Raio alterado → superfície recalculada (3.345 edificações · raio 1.500 m · célula 120 m · 24 ms)
 ✔ 27 Opacidade do KDE ajustada sem alterar resultados
 ✔ 28 KDE acompanha o filtro (Barreiro: 334 edificações)
 ✔ 29 Troca para Satellite preserva zoom, centro e resultados
@@ -118,15 +118,22 @@ RESULTADO: 310 verificações OK, 0 falha(s)
 ✔ 34 Distribuição de und: comuns 22714 + médias 18477 = 41191; impacto 6971 = 6971
 ✔ 34 Distribuição de vagas: comuns 37651 + médias 25675 = 63326; impacto 19618 = 19618
 ✔ 34 Distribuição de area: comuns 2946094 + médias 1875950 = 4822044; impacto 1449884 = 1449884
-✔ 34 Distribuição de pop: comuns 56521 + médias 45399 = 101920; impacto 10547 = 10547
+✔ 34 Distribuição de pop: comuns 56521 + médias 45399 = 101920; impacto 17581 = 17581
 ✔ 35 Ordem da barra lateral: ['🗺️ Camadas', 'LIMPAR', '🎯 Filtro especial']
 ✔ 36 Cabeçalho sem consistência/qualidade/limpar
+✔ 36b Botão "Enquadrar os dados filtrados" no mapa
+✔ 36c Sem filtro: volta à visão da cidade (zoom 11)
+✔ 36d Regional Norte: volta à extensão da regional (zoom 13)
+✔ 36e Indicativo de mais conteúdo abaixo: 3 no topo, 0 no fim das áreas
 ✔ 37 Informativo "Dados de novembro/2026" no cabeçalho
-✔ 38 PDF gerado: relatorio_edificacoes_impacto_20261202_0803.pdf (7 páginas, 257 KB)
+✔ 38 PDF gerado: relatorio_edificacoes_impacto_20261204_1207.pdf (7 páginas, 329 KB)
 ✔ 39 Conteúdo do PDF: seções, empreendimento, referência e valores iguais à tela
+✔ 39d PDF traz a explicação do "?" de cada gráfico de faixa
+✔ 39e Gráficos da tela voltam às fontes originais após o PDF ([10.5, 10, True])
+✔ 39b PDF sem título isolado no fim de página (16 títulos)
+✔ 39c PDF sem título isolado em outros estados — sem filtro: 7 pág.; com médias: 7 pág.; janela estreita: 8 pág.
 ✔ 35 Nenhum erro de JavaScript durante os testes
-
-RESULTADO INTERFACE: 66/66 testes OK
+RESULTADO INTERFACE: 74/74 testes OK
 ```
 
 ## 3. Não testado neste ambiente

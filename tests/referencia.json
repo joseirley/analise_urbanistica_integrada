@@ -15,7 +15,7 @@
      "und": 6971.0,
      "vagas": 19618.0,
      "area": 1449884.08,
-     "pop": 10547.0
+     "pop": 17581.0
     },
     "medias": 177,
     "hash_uids": "a37f8c3d59b246e4b914fab3018a1e07"
@@ -40,7 +40,7 @@
      "und": 960.0,
      "vagas": 4499.0,
      "area": 519819.97,
-     "pop": 1343.0
+     "pop": 2015.0
     },
     "medias": 72,
     "hash_uids": "9afcd111ec74e3c4efe593e5b5877413"
@@ -68,7 +68,7 @@
      "und": 144.0,
      "vagas": 304.0,
      "area": 20093.39,
-     "pop": 0
+     "pop": 331.0
     },
     "medias": 30,
     "hash_uids": "e874ed09e2a8f56b92b10e6d94678345"
@@ -94,7 +94,7 @@
      "und": 4191.0,
      "vagas": 11152.0,
      "area": 640590.96,
-     "pop": 4465.0
+     "pop": 10827.0
     },
     "medias": 49,
     "hash_uids": "88008d9910b23c8f57b28defb3e61455"
@@ -142,7 +142,7 @@
      "und": 6971.0,
      "vagas": 19618.0,
      "area": 1449884.08,
-     "pop": 10547.0
+     "pop": 17581.0
     },
     "medias": 177,
     "hash_uids": "88c20c30c82db06489c647029664b4a3"
@@ -196,7 +196,7 @@
      "und": 1962.0,
      "vagas": 4256.0,
      "area": 299401.67,
-     "pop": 1859.0
+     "pop": 4563.0
     },
     "medias": 87,
     "hash_uids": "e11487c93dfaaf2e9dbae73d190ea7d3"
@@ -224,7 +224,7 @@
      "und": 6340.0,
      "vagas": 17862.0,
      "area": 1393602.94,
-     "pop": 9594.0
+     "pop": 15947.0
     },
     "medias": 1,
     "hash_uids": "ccdfb1f2c8fc3a06ac831158c3b479cd"
@@ -248,14 +248,14 @@
      "pop": 90332.0
     },
     "impacto": {
-     "n": 6,
-     "und": 640.0,
-     "vagas": 1814.0,
-     "area": 164312.83,
-     "pop": 1343.0
+     "n": 8,
+     "und": 960.0,
+     "vagas": 2744.0,
+     "area": 222985.82,
+     "pop": 2015.0
     },
     "medias": 158,
-    "hash_uids": "cb3503ed6b5f166adecb9bd0a9790f3a"
+    "hash_uids": "9da088d23f68af3dccb42cf2266db258"
    }
   },
   "S11_enq_estacionamento": {
@@ -372,7 +372,7 @@
      "und": 631.0,
      "vagas": 1756.0,
      "area": 56281.14,
-     "pop": 953.0
+     "pop": 1634.0
     },
     "medias": 167,
     "hash_uids": "6f2839ef6ad4c8a696b22ae98e618c58"
@@ -587,9 +587,9 @@
     "NORTE": 2
    },
    "impacto": {
-    "PAMPULHA": 12,
     "BARREIRO": 1,
     "CENTRO-SUL": 12,
+    "PAMPULHA": 12,
     "OESTE": 7,
     "NORDESTE": 3,
     "VENDA NOVA": 1,

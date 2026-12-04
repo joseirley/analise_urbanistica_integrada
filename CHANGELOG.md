@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 2.0.16 — dezembro/2026
+- Dados: população estimada preenchida para 9 empreendimentos de impacto (ids 30 a 38), que estavam sem valor. A população estimada dos empreendimentos de impacto passa de 10.547 para 17.581 habitantes; 15 empreendimentos seguem sem valor informado.
+
 ## 2.0.15 — dezembro/2026
 - Indicativo **Mais conteúdo abaixo** nas áreas com rolagem (introdução, barra lateral, conteúdo do painel e quadro ao lado do mapa). Aparece enquanto houver conteúdo abaixo, some ao chegar ao fim e, ao clicar, rola a área para baixo.
 - Testes de interface: 74 testes.
